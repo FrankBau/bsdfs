@@ -1,0 +1,7 @@
+Ten wiki_talk_en n=2,863,439 m=8,925,670 loaded in 2.0 s, rss 0.49 GiB; k=3..15 runs=250 seed=42 cap=100,000 budget=14400.0 s, algos=IS, s-t mode (Peng's pair rule per k), time, cpu 14
+  k   runs      outputs    nz capped |  time_ms I          S |    I/S    geo    p10    p90 | gap_max_us I          S | mismatch
+  3    250        1,173   250      0 |     1211.8      514.5 |   2.36   3.20   1.82   4.99 |        12871      14636 |        0  pairs: 8,568 drawn in 0.2 s, dist 2:3 3:247
+  4    250       83,878   250      0 |    56722.8    21372.3 |   2.65   1.92   1.26   2.85 |       174482     165495 |        0  pairs: 2,412 drawn in 0.1 s, dist 3:65 4:185
+  5    250    6,936,214   250     34 |  6029145.2  1768859.8 |   3.41   2.96   1.79   3.91 |       291756     411891 |        0  pairs: 2,158 drawn in 0.1 s, dist 3:58 4:159 5:33
+  6    126   11,744,456   126    112 | 11015720.6  3378323.7 |   3.26   3.32   2.87   3.89 |       323460     681383 |        0  pairs: 2,140 drawn in 0.0 s, dist 3:58 4:158 5:32 6:2
+k=6: budget exhausted after 126 of 250 runs; stopping the k loop

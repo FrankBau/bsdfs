@@ -1,68 +1,74 @@
-"""BS-DFS loose scheme"""
+"""BS-DFS, the loose scheme of the paper: a fruitful call resets the barriers of its backward reach (off the stack) to 0, in place of the cascade of
+distances of the tight scheme (bsdfs.py). It is complete, but it has no O(k(n+m)) delay: on the family of loose_breaker.py it takes
+Omega(k^2(n+m)) steps between two outputs.
 
-from collections import deque
+    bsdfs_loose(G, s, t, k)
+
+G needs only G.succ[v] and G.pred[v], as in bsdfs.py. Run this file directly for a self-check against bsdfs_trivial.py on random digraphs:
+
+    python bsdfs_loose.py
+"""
+
+from collections import defaultdict, deque
 
 
-def bsdfs(G, s, t, k):
-    """loose scheme, barriers are reset to 0"""
-    b = {x: 0 for x in G.nodes}
-    S = []
+def bsdfs_loose(G, s, t, k):
+    """loose scheme: barriers are reset to 0"""
+    succ, pred = G.succ, G.pred
+    barrier = defaultdict(int)
+    S = {}  # stack: the path as ordered keys, O(1) membership
 
     def reset(v):
-        b[v] = 0
         queue = deque([v])
         while queue:
             q = queue.popleft()
-            for p in G.predecessors(q):
-                if p not in S and b[p] != 0:
-                    b[p] = 0
+            for p in pred[q]:
+                if barrier[p] > 0 and p not in S:
+                    barrier[p] = 0
                     queue.append(p)
 
     def search(v):
-        S.append(v)
+        S[v] = None  # push v
         h = len(S) - 1
         sd = k + 1
-        for w in G.successors(v):
-            if b[w] + h < k:
+        for w in succ[v]:
+            if barrier[w] + h < k:
                 if w == t:
-                    yield S + [t]
+                    yield [*S, t]  # all nodes on path
                     sd = 1
                 elif w not in S:
                     d = yield from search(w)
                     sd = min(sd, d + 1)
 
-        if sd <= k:
+        if v == s:
+            return
+        if sd < k + 1:
+            barrier[v] = 0
             reset(v)
         else:
-            b[v] = k - h + 1
+            barrier[v] = k + 1 - h
 
-        S.pop()
+        S.popitem()  # pop v
         return sd
 
     yield from search(s)
 
+
 if __name__ == "__main__":
-    import random
-    import networkx as nx
     import bsdfs_trivial
 
     RUNS = 10_000
 
     for n in range(2, 8):
-        found = 0
-        for run in range(RUNS):
-            rng = random.Random(42 + run)
-            m = rng.randint(0, n * (n - 1))
-            k = max(rng.getrandbits(n).bit_count(), 1)  # binomial distribution
-            G = nx.gnm_random_graph(n, m, seed=rng, directed=True)
-            s, t = rng.sample(range(n), 2)
+        paths = 0
+        cycles = 0
+        for G, s, t, k in bsdfs_trivial.random_instances(n, RUNS):
+            got = list(map(list, bsdfs_loose(G, s, t, k)))
+            expected = list(map(list, bsdfs_trivial.bsdfs_trivial(G, s, t, k)))
+            assert got == expected, f"{s=} {t=} {k=} edges={sorted(G.edges)}\n  got      {got}\n  expected {expected}"
+            if s == t:
+                cycles += len(got)
+            else:
+                paths += len(got)
 
-            got = list(map(list, bsdfs(G, s, t, k)))
-            expected = list(map(list, bsdfs_trivial.bsdfs(G, s, t, k)))
-            assert got == expected, (
-                f"{s=} {t=} {k=} edges={sorted(G.edges)}"
-                f"\n  got      {got}\n  expected {expected}"
-            )
-            found += len(got)
-
-        print(f"n={n}  {RUNS:,} random digraphs ok, {found:,} paths")
+        print(f"n={n}  {RUNS:,} random digraphs ok, checked {paths:10,} paths and {cycles:10,} cycles.")

@@ -1,0 +1,8 @@
+# The algorithms need only the Python standard library (Python 3.12 or later). These packages are for the self-checks, the claims and the
+# experiments; the versions are those of the paper's runs (Python 3.14.5). NetworkX is pinned since its random graph generators decide the
+# synthetic instances.
+networkx==3.7
+numpy>=2.4.6
+pandas>=3.0.5
+matplotlib>=3.11.0
+psutil>=7.2.2

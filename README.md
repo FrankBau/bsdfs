@@ -1,144 +1,107 @@
-# Code for the BS-DFS Algorithm
+# BS-DFS: Bounded-Scope Depth-First Search
 
-Companion to
+The code, checks and experimental results of the paper
 
-    Frank Bauernöppel and Jörg-Rüdiger Sack
-    "Enumerating Length-Bounded Simple Paths and Cycles in Directed Graphs with $O(k(n+m))$ Delay Using Edge-Consistent Node Barriers"
+> Frank Bauernöppel and Jörg-Rüdiger Sack: *Edge-Consistent Barriers for Enumerating Length-Bounded Simple Paths and Cycles in Directed Graphs.*
+> Revised version, submitted to the Journal of Graph Algorithms and Applications (JGAA), 2026.
 
-submitted to JGAA.
-Preprint: https://arxiv.org/abs/2607.14745
+`bsdfs(G, s, t, k)` enumerates all simple paths from `s` to `t` with at most `k` edges in a directed graph `G`, with delay O(k(n+m)) between
+consecutive outputs; `bsdfs(G, s, s, k)` enumerates the simple cycles through `s` with at most `k` edges.
 
-A short introduction is given in https://frankbau.github.io/bsdfs/.
+```python
+import networkx as nx
+from bsdfs import bsdfs
 
-# Simple s-t Path Enumeration
+G = nx.DiGraph([(0, 1), (1, 2), (0, 2), (2, 0)])
+print(list(bsdfs(G, 0, 2, 2)))  # [[0, 1, 2], [0, 2]]
+print(list(bsdfs(G, 0, 0, 3)))  # [[0, 1, 2, 0], [0, 2, 0]]
+```
 
-`bsdfs(G, s, t, k)` enumerates all length $k$ bounded simple paths 
-from node $s$ to node $t$ in the directed graph $G$. 
-The worst-case and the amortized delay is $O(k(n+m))$ with small constants.
+`G` can be a NetworkX `DiGraph` or any object with `G.succ[v]` and `G.pred[v]`, such as the compact `Digraph` of `digraph.py`. The algorithms
+need only the Python standard library.
 
-BS-DFS can replace BC-DFS which has issues, see the preprint and upcoming paper.
+## Requirements
 
-The BC-DFS Python code was translated from
+Python 3.12 or later, and for the checks and experiments the packages in `requirements.txt`:
 
-    author       = {Peng, You and Lin, Xuemin and Zhang, Ying and Zhang, Wenjie and Qin, Lu and Zhou, Jingren},
-    title        = {Efficient Hop-constrained s-t Simple Path Enumeration},
-    volume       = {30},
-    year         = {2021},
-    issn         = {0949-877X},
-    url          = {https://doi.org/10.1007/s00778-021-00674-5},
-    doi          = {10.1007/s00778-021-00674-5},
-    pages        = {799--823},
-    number       = {5},
-    journaltitle = {The {VLDB} Journal},
-    date         = {2021-09-01}
+    pip install -r requirements.txt
 
-and 
+The paper's runs used Python 3.14.5 on Windows 11 (Intel Core i7-14700K), NetworkX 3.7, NumPy 2.4.6, pandas 3.0.5, matplotlib 3.11.0 and psutil
+7.2.2.
 
-    author     = {Peng, You and Zhang, Ying and Lin, Xuemin and Zhang, Wenjie and Qin, Lu and Zhou, Jingren},
-    title      = {Towards bridging theory and practice: hop-constrained s-t simple path enumeration},
-    year       = {2019},
-    issue_date = {December 2019},
-    publisher  = {VLDB Endowment},
-    volume     = {13},
-    number     = {4},
-    issn       = {2150-8097},
-    url        = {https://doi.org/10.14778/3372716.3372720},
-    doi        = {10.14778/3372716.3372720},
-    journal    = {Proc. VLDB Endow.},
-    month      = dec,
-    pages      = {463-476},
-    numpages   = {14}
+## Files
 
-where BC-DFS is introduced and appears in pseudocode.
-
-Caution: BC-DFS is not complete: it can miss some output; 
-and its delay is unknown, as explained in our paper.
-
-
-# Simple s-Cycle Enumeration
-
-`bsdfs(G, s, s, k)` enumerates all length $k$ bounded simple cycles 
-containing node $s$ in the directed graph $G$.
-The worst-case and the amortized delay is $O(k(n+m))$ with small constants.
-
-BS-DFS can replace CYCLE_SEARCH which has issues, see https://arxiv.org/abs/2512.08392:
-
-    title         = {Finding All Bounded-Length Simple Cycles in a Directed Graph -- Revisited},
-    author        = {Frank Bauernöppel and Jörg-Rüdiger Sack},
-    year          = {2026},
-    eprint        = {2512.08392},
-    doi           = {10.48550/arXiv.2512.08392},
-
-The CYCLE_SEARCH Python code was translated from https://arxiv.org/abs/2105.10094
-
-    title      = {Finding All Bounded-Length Simple Cycles in a Directed Graph},
-    author     = {Anshul Gupta and Toyotaro Suzumura},
-    year       = {2021},
-    doi        = {10.48550/arXiv.2105.10094},
-
-where CYCLE_SEARCH is introduced and appears in pseudocode.
-
-Caution: CYCLE_SEARCH is not complete: it can miss some output;
-and its delay is unknown, as explained in our preprint.
-
-
-# Graph Family loose_breaker(k)
-Demonstrating that the $O(k(n+m))$ delay bound can be broken in the alternative loose and lazy schemes.
-
-
-# Repository Layout
-
-## The Algorithm and Variants
-
-| File | Scheme |
+| File | Contents |
 | --- | --- |
-| `bsdfs.py` | **BS-DFS, the tight scheme** — our reference implementation |
-| `bsdfs_checked.py` | BS-DFS with many asserts, on-the-fly checking claims of the paper, long-running random tests in main |
-| `bsdfs_trivial.py` | trivial scheme: BS-DFS variant, barriers stay 0, a depth-limited DFS used as a known-good baseline |
-| `bsdfs_loose.py` | loose scheme: BS-DFS variant, barriers reset to 0 |
-| `bsdfs_lazy.py` | lazy scheme: BS-DFS variant, barriers maintained via B sets |
+| `bsdfs.py` | BS-DFS, the tight scheme; `init=True` adds the initial reverse BFS from `t`, the variant of the experiments |
+| `bsdfs_loose.py`, `bsdfs_lazy.py` | the loose and the lazy scheme |
+| `bsdfs_trivial.py` | the trivial scheme, a depth-limited DFS: the reference of all self-checks, itself checked against NetworkX |
+| `simple_search.py` | LIST_PATHS of Rizzi, Sacomoto and Sagot (IWOCA 2014, Algorithm 1) for unweighted digraphs, the algorithm of the comparison |
+| `bcdfs.py` | BC-DFS of Peng et al. (VLDB Journal 2021), translated from their pseudocode, and its counterexamples |
+| `delay_counts.py` | the counts of the delay analysis in every interval; the gate traps and the clique traps |
+| `loose_breaker.py` | the graph family on which the loose and the lazy scheme lose the O(k(n+m)) delay |
+| `digraph.py` | the compact digraph and the table of the 20 real-world networks; reads them from `$DATAPATH` |
+| `download_networks.py` | downloads the 20 networks from KONECT and SNAP into `$DATAPATH/networks` |
+| `navigable_small_world_graph.py` | Kleinberg's navigable small world, as NetworkX builds it but with NumPy and without NetworkX 3.7's off-by-one |
+| `harness.py` | what the two experiments share: the distance test of the pair rule, pinning to cores, versions |
+| `networks.py`, `synth.py` | the experiments on the real-world networks and on the random graphs |
+| `plot_networks.py`, `plot_synth.py` | the paper's two figures of the experiments |
+| `results/` | the runs of the paper: their records and a `summary.md` each |
+| `figures/` | the paper's two figures, drawn from `results/` |
+| `docs/` | the project page, https://frankbau.github.io/bsdfs/ |
 
-## From the Literature
+## Checking the claims
 
-| File | Algorithm |
-| --- | --- |
-| `bcdfs.py` | `BC-DFS` (Peng et al.), incomplete |
-| `bcdfs_traced.py` | `BC-DFS` (Peng et al.), generates execution traces for paper appendix graphs X and Y |
-| `bcdfs_monotonicity.py` | `BC-DFS` (Peng et al.), searches for instances where the monotonicity claim is violated, including graph Y |
-| `cycle_search.py` | `CYCLE_SEARCH` (Gupta and Suzumura), incomplete |
+Each file runs as a script; an assertion stops it if a claim fails.
 
-## Traces
+| Command | Checks | Time |
+| --- | --- | --- |
+| `python bsdfs_trivial.py` | the trivial scheme against NetworkX on 60,000 random digraphs (n = 2..7) | 5 s |
+| `python bsdfs.py` | BS-DFS against the trivial scheme on the same digraphs, with and without the initial BFS and the cut: the same outputs in the same order, the same calls | 6 s |
+| `python simple_search.py` | LIST_PATHS against the trivial scheme | 4 s |
+| `python bsdfs_loose.py`, `python bsdfs_lazy.py` | the loose and the lazy scheme against the trivial scheme | 3 s each |
+| `python digraph.py` | BS-DFS (with and without the initial BFS) and LIST_PATHS on `Digraph` copies of the random digraphs | 6 s |
+| `python bcdfs.py` | BC-DFS: the execution traces of the graphs X and Y in the paper's appendix, the missed path on X (and on a graph Z), the monotonicity violation on Y, and on random digraphs no wrong path but missed ones | 3 s |
+| `python delay_counts.py` | in every interval: at most two entries and two visits of a node per depth, at most 2k scans of an edge (20,000 random digraphs, for both the variant of the proofs and that of the experiments); the gate traps, on which the entries of a node in one interval approach 2k; the clique traps of the lemma | 3 min |
+| `python loose_breaker.py` | on the family G_k, the loose and the lazy scheme reach the lower bound of the appendix, Ω(k²(n+m)) successor scans between the two outputs, while the tight scheme stays within its bound | 1 s |
+| `python navigable_small_world_graph.py` | the Kleinberg generator: identical to NetworkX's with `offbyone=True`, and fitting the model's probabilities without it | 11 s |
 
-| File | Purpose |
-| --- | --- |
-| `bsdfs_traced.py` | BS-DFS with an event callback and the paper's step counters |
-| `trace_eval.py` | boundary pass and delay statistics over a recorded trace |
+## Reproducing the experiments
 
+1. **Data.** Set the environment variable `DATAPATH` to a folder for the networks (about 8 GB) and download them:
 
-## Experiments
+       python download_networks.py
 
-`> make experiments` runs the experiments makes the diagrams (`.pdf`) for the paper. The logs go into the `.txt` files.
+   This puts the KONECT networks at `$DATAPATH/networks/<name>/out.<name>` and the SNAP networks at `$DATAPATH/networks/<name>.txt.gz`. The
+   first load of a network writes a cache to `$DATAPATH/csr/<name>.npz`. `digraph.py` lists the files and checks n and m against Table 1.
 
-| File | Produces |
-| --- | --- |
-| `graph_generator.py` | the random graph families all four figure experiments draw from, and the panel grid (two per row); run it directly to print the family size statistics |
-| `missed_paths.py` | the missed-path BC-DFS / BS-DFS ratios |
-| `steps.py` | the BS-DFS vs. BC-DFS step comparison |
-| `runtime.py` | the BC-DFS vs. BS-DFS runtime comparison |
-| `delay_bounds.py` | the measured delay, in units of (k+1)(n+m) |
-| `path_counts.py` | how many k-bounded paths the instances of each family actually have — a property of the instance, so BS-DFS is used only as the complete-enumeration oracle |
-| `loose_breaker_step_count.py`, `loose_breaker_x_assignments.py` | the loose/lazy delay-bound break |
-| `clique_trap.py` | the delay bounds converging to (k+1)(n+m)) |
+2. **Runs.** Both experiments run without options; their settings are constants at the top of each script:
 
+       python networks.py      # 20 networks, k = 3..15, 250 pairs per network and k: about 46 h
+       python synth.py         # 4 models, n = 10^3..10^5, 50 graphs per n, k = 3..15: about 27 h
 
-## Validation
+   The times are for 8 processes in parallel on an i7-14700K, each pinned to a performance core with its sibling thread idle. On Windows the
+   scripts find the performance cores themselves (`harness.p_cores`); elsewhere they use every logical CPU, which can make the times noisier.
+   Each run writes a new folder `results/<date>_<time>_networks` or `results/<date>_<time>_synth` with one CSV per network or model (the columns
+   are described in the scripts) and a `summary.md`.
 
-`validate_delay_bounds_v2/` checks the claims of the paper one by one against
-execution traces, each check naming the lemma, corollary, or theorem it
-exercises. See its `Readme.md`.
+3. **Figures.**
 
-## Other directories
+       python plot_networks.py [DIR]      # figures/fig_networks.pdf
+       python plot_synth.py [DIR ...]     # figures/fig_synth.pdf
 
-- `NetworkX/` — issues and patches contributed upstream
-- `other/` — reference implementations of related algorithms (Johnson, Tarjan, Tiernan)
-- `legacy/` — v1-era and exploratory code, kept for provenance; see its `README.md`
+   Without `DIR` they draw the paper's figures from the paper's runs in `results/`.
+
+The runs in `results/` were made with earlier versions of `networks.py` and `synth.py`, which had options for other experiments; each
+`summary.md` names the command. The present scripts run the same experiments without options, and were checked to draw the same graphs and
+pairs and to find the same numbers of paths. The Kleinberg graphs of the paper come from a separate run (`2026-12-06_220834_synth-st`), after
+NetworkX's generator had been replaced by `navigable_small_world_graph.py`.
+
+## Earlier versions
+
+The tag `v2` holds the code of the first JGAA submission (arXiv:2607.14745) and of the preprint arXiv:2512.08392, among it CYCLE_SEARCH of
+Gupta and Suzumura and the experiments of that version.
+
+## License
+
+BSD 3-Clause, see `LICENSE`. The BC-DFS algorithm is due to Peng et al.; `bcdfs.py` is our translation of their pseudocode.

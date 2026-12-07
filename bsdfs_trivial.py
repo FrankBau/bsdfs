@@ -1,44 +1,60 @@
-"""BS-DFS trivial scheme (depth-limited DFS)"""
+"""BS-DFS trivial scheme
 
-import networkx as nx
-    
-def bsdfs(G, s, t, k):
+A plain depth-limited depth-first search.
+
+No polynomial delay guarantees.
+
+For the clique-trap graph family,
+the delay is exponential.
+"""
+
+import random
+
+
+def bsdfs_trivial(G, s, t, k):
     """hard coded: all barriers are implicit and remain at 0.
-       This means: no prevention of repeated fruitless searches;
-       expect unbounded output delays, use for small n,m,k only.
+    This means: no prevention of repeated fruitless searches;
+    expect unbounded output delays, use for small n,m,k only.
     """
-    S = []
+    S = {}  # stack: the path as ordered keys, O(1) membership
 
     def search(v):
-        S.append(v)
+        S[v] = None  # push v
         h = len(S) - 1
-        for w in G.successors(v):
+        for w in G.succ[v]:
             if h < k:
                 if w == t:
-                    yield S + [t]
+                    yield [*S, t]  # all nodes on path
                 elif w not in S:
                     yield from search(w)
-        S.pop()
+        S.popitem()  # pop v
 
     yield from search(s)
 
 
-def cycle_reference(G, s, k):
-    """s-cycles via node splitting and NetworkX all_simple_paths"""
-    sin = ("in", s)
-    H = nx.DiGraph()
-    H.add_nodes_from(G.nodes)
-    H.add_node(sin)
-    for u, v in G.edges:
-        H.add_edge(u, sin if v == s else v)
-    return [p[:-1] + [s] for p in nx.all_simple_paths(H, s, sin, k)]
+def random_instances(n, runs):
+    """the random instances (G, s, t, k) of all self-checks, digraphs with n nodes"""
+    import networkx as nx  # only for drawing the graphs, the algorithms need only the standard library
+
+    for run in range(runs):
+        rng = random.Random(42 + run)
+        m = rng.randint(0, n * (n - 1))
+        k = max(rng.getrandbits(n).bit_count(), 1)  # binomial distribution
+        # gnm_random_graph inserts edges in random order
+        G = nx.gnm_random_graph(n, m, seed=rng, directed=True)
+        # s==t deliberately allowed to support s-cycle search
+        s = rng.choice(list(G.nodes))
+        t = rng.choice(list(G.nodes))
+        yield G, s, t, k
 
 
 if __name__ == "__main__":
     # The trivial scheme code is obvious and accessible to human code review.
-    # In addition, it is cross-checked against NetworkX code, mainly to ensure compatibility:
+    # In addition, it is cross-checked against NetworkX code, mainly to ensure
+    # compatibility and assure the same search order (not guaranteed, but holds).
 
-    import random
+    import networkx as nx
+
     # internal routine for finding all simple s-cycles (fixed s)
     from networkx.algorithms.cycles import _bounded_cycle_search
 
@@ -47,19 +63,10 @@ if __name__ == "__main__":
     for n in range(2, 8):
         paths = 0
         cycles = 0
-        for run in range(RUNS):
-            rng = random.Random(42 + run)
-            m = rng.randint(0, n * (n - 1))
-            k = rng.randint(0, n)
-            # gnm_random_graph inserts edges in random order
-            G = nx.gnm_random_graph(n, m, seed=rng, directed=True)
-            # s==t deliberately allowed to support s-cycle search
-            s = rng.choice(list(G.nodes))
-            t = rng.choice(list(G.nodes))
-
+        for G, s, t, k in random_instances(n, RUNS):
             # no sorting needed, both produce the same output order
             # order is not guaranteed by NetworkX API, but observed.
-            got = list(bsdfs(G, s, t, k))
+            got = list(bsdfs_trivial(G, s, t, k))
 
             if s == t:
                 # NetworkX drops the closing edge, bsdfs does not.

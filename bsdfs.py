@@ -1,90 +1,124 @@
-"""BS-DFS -- the tight scheme, the reference implementation of the paper.
+"""BS-DFS -- Bounded-Scope Depth-First Search (the tight scheme of the paper), close to the paper's pseudocode.
 
     bsdfs(G, s, t, k)
 
-enumerates every simple path from s to t in the directed graph G that uses
-at most k edges, in lexicographic order, with O(k(n+m)) delay per output.
-Called as bsdfs(G, s, s, k) it enumerates the simple cycles through s.
+enumerates every simple path from s to t in the directed graph G that uses at most k edges, in lexicographic order of the successor lists, with
+O(k(n+m)) delay. Called as bsdfs(G, s, s, k) it enumerates the simple cycles through s.
 
-Run this file directly for a self-check against NetworkX:
+G needs only G.succ[v] and G.pred[v], iterables of node ids: a Digraph (digraph.py) or a NetworkX DiGraph. The stack is an ordered dict, for
+O(1) membership tests. The barriers start at 0 lazily (a defaultdict), so a call costs no n steps of initialization.
+
+    bsdfs(G, s, t, k, init=True)
+
+first runs one reverse breadth-first search from t, which sets the barriers to the distances to t (k + 1 from distance k on), so the first descent
+enters only nodes close enough to t. The experiments use this variant.
+
+The cut (cut=True, the default): a cascade stops at the first q with barrier[q] + 1 >= k. From such a q it could write only values >= k, and no
+test barrier[w] + h < k (h >= 0) passes for those; a cascade that lowers a node below k does so whether it held k or k + 1. Every later q has such
+a barrier too: a cascade is a BFS, a node enters the queue at most once and with the barrier of the node that enqueued it plus 1, so the barriers
+along the queue ascend (as in the reverse BFS of simple_search.py, which stops at its budget the same way). So the values below k, the calls and
+the outputs are those of the paper's cascade, which scans pre(q) at every dequeue (cut=False); the self-check asserts the same outputs and calls.
+
+Run this file directly for a self-check against bsdfs_trivial.py (a depth-limited DFS) on random digraphs:
 
     python bsdfs.py
-
-The systematic, claim-by-claim validation of the delay bounds lives in
-validate_delay_bounds_v2/; the measurements reported in the paper are
-produced by delay_bounds.py, missed_paths.py, steps.py and runtime.py.
 """
 
-from collections import deque
+from collections import defaultdict, deque
 
+def bsdfs(G, s, t, k, init=False, cut=True):
+    """tight scheme (original BSDFS); init=True: barriers from one reverse BFS from t first; cut=False: the paper's cascade"""
+    succ, pred = G.succ, G.pred
+    barrier = defaultdict((lambda: k + 1) if init else int)  # all 0, or all k + 1 before the BFS
+    S = {}  # stack: the path as ordered dict keys, O(1) membership
 
-def bsdfs(G, s, t, k):
-    """tight scheme (original BSDFS)"""
-    b = {x: 0 for x in G.nodes}
-    S = []
-
-    def fruitful(v, sd):
-        b[v] = sd
-        queue = deque([(v, sd)])
+    def cascade(v):
+        queue = deque([v])
         while queue:
-            q, d = queue.popleft()
-            for p in G.predecessors(q):
-                if p not in S and b[p] > d + 1:
-                    b[p] = d + 1
-                    queue.append((p, d + 1))
+            q = queue.popleft()
+            d = barrier[q] + 1
+            if cut and d >= k:
+                break  # the cut: it could write only values >= k, which no test sees, and so could every later q (the queue ascends)
+            for p in pred[q]:
+                if barrier[p] > d and p not in S:
+                    barrier[p] = d
+                    queue.append(p)
 
     def search(v):
-        S.append(v)
+        S[v] = None  # push v
         h = len(S) - 1
         sd = k + 1
-        for w in G.successors(v):
-            if b[w] + h < k:
+        for w in succ[v]:
+            if barrier[w] + h < k:
                 if w == t:
-                    yield S + [t]
+                    yield [*S, t]  # all nodes on path
                     sd = 1
                 elif w not in S:
                     d = yield from search(w)
                     sd = min(sd, d + 1)
 
-        if sd <= k:
-            fruitful(v, sd)
+        if v == s:
+            return
+        if sd < k + 1:
+            barrier[v] = sd
+            cascade(v)
         else:
-            b[v] = k - h + 1
+            barrier[v] = k + 1 - h
 
-        S.pop()
+        S.popitem()  # pop v
         return sd
 
+    if init:
+        barrier[t] = 0
+        cascade(t)  # the stack is empty: a BFS from t to distance k - 1 (k with cut=False)
     yield from search(s)
 
 
 if __name__ == "__main__":
     # the algorithm above needs only the standard library;
-    # the self-check additionally uses NetworkX to draw the random instances
-    # and bsdfs_trival.py as known-good implementation
+    # the self-check uses bsdfs_trivial.py as known-good implementation
+    # and its random instances, drawn with NetworkX
 
-    import random
-    import networkx as nx
+    from types import SimpleNamespace
+
     import bsdfs_trivial
+
+    class Logged:
+        """logs the keys looked up: search looks up succ[v] once per call, a cascade pred[q] once per scanning dequeue"""
+
+        def __init__(self, adjacency):
+            self.adjacency, self.log = adjacency, []
+
+        def __getitem__(self, v):
+            self.log.append(v)
+            return self.adjacency[v]
 
     RUNS = 10_000
 
     for n in range(2, 8):
-        found = 0
-        for run in range(RUNS):
-            rng = random.Random(42 + run)
-            m = rng.randint(0, n * (n - 1))
-            k = max(rng.getrandbits(n).bit_count(), 1)  # binomial distribution
-            G = nx.gnm_random_graph(n, m, seed=rng, directed=True)
-            s, t = rng.sample(range(n), 2)
-
+        paths = 0
+        cycles = 0
+        scans = {(init, cut): 0 for init in (False, True) for cut in (False, True)}
+        for G, s, t, k in bsdfs_trivial.random_instances(n, RUNS):
             # both enumerators scan successors in adjacency order, so the
             # outputs must agree element by element, not just as sets
-            got = list(map(list, bsdfs(G, s, t, k)))
-            expected = list(map(list, bsdfs_trivial.bsdfs(G, s, t, k)))
-            assert got == expected, (
-                f"{s=} {t=} {k=} edges={sorted(G.edges)}"
-                f"\n  got      {got}\n  expected {expected}"
-            )
-            found += len(got)
+            expected = list(map(list, bsdfs_trivial.bsdfs_trivial(G, s, t, k)))
+            for init in (False, True):
+                calls = {}
+                for cut in (False, True):
+                    L = SimpleNamespace(succ=Logged(G.succ), pred=Logged(G.pred))
+                    got = list(map(list, bsdfs(L, s, t, k, init, cut)))
+                    assert got == expected, (
+                        f"{init=} {cut=} {s=} {t=} {k=} edges={sorted(G.edges)}"
+                        f"\n  got      {got}\n  expected {expected}"
+                    )
+                    calls[cut] = L.succ.log
+                    scans[init, cut] += len(L.pred.log)
+                assert calls[True] == calls[False], f"the cut changed the calls: {init=} {s=} {t=} {k=} edges={sorted(G.edges)}"
+            if s == t:
+                cycles += len(expected)
+            else:
+                paths += len(expected)
 
-        print(f"n={n}  {RUNS:,} random digraphs ok, {found:,} paths")
+        saved = {init: 1 - scans[init, True] / max(scans[init, False], 1) for init in (False, True)}
+        print(f"n={n}  {RUNS:,} random digraphs ok, B and I with and without the cut checked on {paths:10,} paths and {cycles:10,} cycles, same calls; the cut skips {saved[False]:4.0%} (B) and {saved[True]:4.0%} (I) of the pre(q) scans.")

@@ -1,60 +1,70 @@
+"""Algorithm of Rizzi, Sacomoto and Sagot
+"Efficiently Listing Bounded Length st-Paths", IWOCA 2014, Algorithm 1 for unweighted digraphs. 
+
+Implementation from 
+
+    simple_search(G, s, t, k)
+
+enumerates every simple path from s to t in the directed graph G that uses at most k edges, in lexicographic order of the successor lists, with
+O(k(n+m)) delay. Each call at a node v runs a reverse breadth-first search from t that avoids the nodes of the current path and stops at the
+remaining length; it continues only with the successors of v that this search reached. Called as simple_search(G, s, s, k) it enumerates the
+simple cycles through s.
+
+G needs only G.succ[v] and G.pred[v], iterables of node ids: a Digraph (digraph.py) or a NetworkX DiGraph. k >= 1 is assumed.
+
+Run this file directly for a self-check against bsdfs_trivial.py on random digraphs:
+
+    python simple_search.py
 """
-The `simple_search` of
 
-    Finding All Bounded-Length Simple Cycles in a Directed Graph -- Revisited
-    Frank Bauernöppel, Jörg-Rüdiger Sack
-    https://arxiv.org/abs/2512.08392
-
-generalized from s-cycles to s-cycles and st-paths depending on s==t.
-
-It is included here as a faster known-good reference implementation than a plain depth-limited DFS (bsdfs_trivial), especially for larger graphs and k.
-"""
-
-
+import sys
 from collections import deque
+
+sys.setrecursionlimit(100_000)
 
 
 def simple_search(G, s, t, k):
-    """Enumerate all simple st-paths in G of bounded length k; for s == t, all simple cycles through s."""
+    """Enumerate all simple s-t paths in G of bounded length k, s==t yields cycles."""
+    succ, pred = G.succ, G.pred
 
     def reach(blocked, successors, budget):
-        assert budget >= 0
         reached = {t}
-        queue = deque()
-        queue.append((t, 0))
+        queue = deque([(t, 0)])
         while queue:
             (u, d) = queue.popleft()
             if d >= budget:
                 break
-            for v in G.predecessors(u):
+            for v in pred[u]:
                 if v not in blocked and v not in reached:
                     reached.add(v)
                     queue.append((v, d + 1))
 
-        fruitful = [w for w in successors if w in reached]     # keeps the internal order of the successors
-        return fruitful
+        return [w for w in successors if w in reached]     # this keeps the internal order of the successors
 
-    def search(path, v, budget):
-        if budget > 0:
-            path.append(v)
-            fruitful = reach(path, G.successors(v), budget - 1)
-            for w in fruitful:
-                if w == t:
-                    yield path + [t] # output path
-                else:
-                    yield from search(path, w, budget - 1)
-            path.pop()
+    def search(path, blocked, v, budget):
+        path.append(v)
+        blocked.add(v)
+        fruitful = reach(blocked, succ[v], budget - 1)
+        for w in fruitful:
+            if w == t:
+                yield path + [t]   # output
+            else:
+                yield from search(path, blocked, w, budget - 1)
+        path.pop()
+        blocked.remove(v)
 
-    path = list()
-    yield from search(path, s, k)
+    path = []
+    blocked = set()
+    yield from search(path, blocked, s, k)
 
+
+################## testbed #################
 
 if __name__ == "__main__":
-    # The simple_search code is accessible to human code review.
-    # In addition, it is cross-checked against bsdfs_trivial (a plain depth-limited DFS):
+    # the algorithm above needs only the standard library;
+    # the self-check uses bsdfs_trivial.py as known-good implementation
+    # and its random instances, drawn with NetworkX
 
-    import random
-    import networkx as nx
     import bsdfs_trivial
 
     RUNS = 10_000
@@ -62,25 +72,13 @@ if __name__ == "__main__":
     for n in range(2, 8):
         paths = 0
         cycles = 0
-        for run in range(RUNS): 
-            rng = random.Random(42 + run)
-            m = rng.randint(0, n * (n - 1))
-            k = rng.randint(0, n)
-            # gnm_random_graph inserts edges in random order
-            G = nx.gnm_random_graph(n, m, seed=rng, directed=True)
-            # s==t deliberately allowed to support s-cycle search
-            s = rng.choice(list(G.nodes))
-            t = rng.choice(list(G.nodes))
-
-            # no sorting needed, both produce the same output order
-            got = list(simple_search(G, s, t, k))
-
-            expected = list(bsdfs_trivial.bsdfs(G, s, t, k))
-            assert got == expected, (
-                f"{s=} {t=} {k=} edges={sorted(G.edges)}"
-                f"\n  got      {got}\n  expected {expected}"
-            )
-            if s==t:
+        for G, s, t, k in bsdfs_trivial.random_instances(n, RUNS):
+            # both enumerators scan successors in adjacency order, so the
+            # outputs must agree element by element, not just as sets
+            got = list(map(list, simple_search(G, s, t, k)))
+            expected = list(map(list, bsdfs_trivial.bsdfs_trivial(G, s, t, k)))
+            assert got == expected, f"{s=} {t=} {k=} edges={sorted(G.edges)}\n  got      {got}\n  expected {expected}"
+            if s == t:
                 cycles += len(got)
             else:
                 paths += len(got)

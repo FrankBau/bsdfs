@@ -1,0 +1,9 @@
+LJ soc-LiveJournal1 n=4,846,609 m=68,475,391 loaded in 12.3 s, rss 1.77 GiB; k=3..15 runs=250 seed=42 cap=100,000 budget=14400.0 s, algos=IS, s-t mode (Peng's pair rule per k), time, cpu 0
+  k   runs      outputs    nz capped |  time_ms I          S |    I/S    geo    p10    p90 | gap_max_us I          S | mismatch
+  3    250        1,152   250      0 |      353.7      240.6 |   1.47   2.01   1.24   3.09 |        22400      22596 |        0  pairs: 57,664 drawn in 1.6 s, dist 2:7 3:243
+  4    250       22,478   250      0 |     8578.5     7150.8 |   1.20   1.18   0.98   1.60 |       329487     257787 |        0  pairs: 4,922 drawn in 0.5 s, dist 2:1 3:19 4:230
+  5    250       43,790   250      0 |    78807.1    86137.6 |   0.91   0.98   0.79   1.21 |      2186387    1716962 |        0  pairs: 1,052 drawn in 0.3 s, dist 3:3 4:41 5:206
+  6    250    1,196,678   250      7 |   510552.8  1612115.5 |   0.32   0.74   0.28   1.19 |      6456713    6068881 |        0  pairs: 471 drawn in 0.2 s, dist 4:18 5:86 6:146
+  7    250    5,044,225   250     37 |  1430886.4 10047175.1 |   0.14   0.42   0.11   1.11 |      8524702   12279771 |        0  pairs: 354 drawn in 0.2 s, dist 4:12 5:59 6:116 7:63
+  8    115    6,954,810   115     56 |  1198114.6 13219570.4 |   0.09   0.17   0.05   0.73 |      9341683   20005718 |        0  pairs: 337 drawn in 0.2 s, dist 4:12 5:56 6:109 7:60 8:13
+k=8: budget exhausted after 115 of 250 runs; stopping the k loop

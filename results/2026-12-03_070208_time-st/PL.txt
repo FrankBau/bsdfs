@@ -1,0 +1,8 @@
+PL soc-pokec-relationships n=1,632,803 m=30,622,564 loaded in 5.6 s, rss 0.74 GiB; k=3..15 runs=250 seed=42 cap=100,000 budget=14400.0 s, algos=IS, s-t mode (Peng's pair rule per k), time, cpu 4
+  k   runs      outputs    nz capped |  time_ms I          S |    I/S    geo    p10    p90 | gap_max_us I          S | mismatch
+  3    250          681   250      0 |      244.3      144.4 |   1.69   2.10   1.35   3.35 |         4487       3932 |        0  pairs: 17,740 drawn in 0.7 s, dist 1:1 2:3 3:246
+  4    250        3,303   250      0 |     4646.7     4506.1 |   1.03   1.18   0.99   1.54 |       123049     116687 |        0  pairs: 1,445 drawn in 0.2 s, dist 3:26 4:224
+  5    250       77,504   250      0 |    57225.1    88851.8 |   0.64   0.85   0.57   1.10 |      1514015    1211572 |        0  pairs: 512 drawn in 0.1 s, dist 3:7 4:75 5:168
+  6    250    2,309,109   250     13 |   569310.6  2182071.7 |   0.26   0.55   0.18   1.13 |      3682670    3702690 |        0  pairs: 353 drawn in 0.1 s, dist 3:6 4:49 5:106 6:89
+  7    228    9,587,320   228     74 |  1661058.0 12797338.1 |   0.13   0.24   0.06   1.05 |      4349019    7278269 |        0  pairs: 332 drawn in 0.1 s, dist 3:6 4:44 5:99 6:84 7:17
+k=7: budget exhausted after 228 of 250 runs; stopping the k loop
