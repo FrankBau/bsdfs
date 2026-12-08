@@ -6,16 +6,13 @@
     scans:    every edge (x, y) is scanned at most E(x) + D(y) + [x on the stack at the start of the interval] <= 2k times, forward by the calls
               at x (E of them) and backward by the dequeues of y (D of them);
 
-and two families: the gate traps Gamma_c, on which the most entries of one node in one interval approach 2k (the factor 2 is tight), and the clique
-traps G_c of the paper's lemma, on which BS-DFS makes no output and N(c, k) = kc - k(k+1)/2 + 1 calls of c - 1 successor scans each, a delay of
-c N(c, k), which over k(n+m) tends to 1.
+and the gate traps Gamma_c, on which the most entries of one node and the most scans of one edge in one interval approach 2k (the factor 2 is
+tight).
 
     python delay_counts.py
 
 The counts come from bsdfs_counted, a copy of bsdfs.py instrumented to count; the self-check asserts that it makes the same calls and outputs as
-bsdfs.py. Both variants are checked: the one of the proofs (barriers start at 0, the full cascade: init=False, cut=False) and the one of the
-experiments (the initial reverse BFS and the cut: init=True, cut=True). In the latter, the initial BFS belongs to the first interval, its
-dequeues counted at depth -1.
+bsdfs.py. The initial reverse BFS belongs to the first interval, its dequeues counted at depth -1.
 """
 
 import random
@@ -44,11 +41,11 @@ class Interval:
         self.scans = Counter()  # (x, y) -> scans of the edge, forward and backward
 
 
-def bsdfs_counted(G, s, t, k, init=False, cut=True, cap=None):
-    """the outputs of bsdfs(G, s, t, k, init, cut), the calls (the nodes entered, in order) and the intervals (Interval, one per interval);
+def bsdfs_counted(G, s, t, k, cap=None):
+    """the outputs of bsdfs(G, s, t, k), the calls (the nodes entered, in order) and the intervals (Interval, one per interval);
     cap: stop at this output (the intervals closed by then are complete)"""
     succ, pred = G.succ, G.pred
-    barrier = defaultdict((lambda: k + 1) if init else int)
+    barrier = defaultdict(lambda: k + 1)
     S = {}
     outputs, calls, intervals = [], [], [Interval(())]
 
@@ -60,7 +57,7 @@ def bsdfs_counted(G, s, t, k, init=False, cut=True, cap=None):
             iv.D[q] += 1
             iv.visits[q, h] += 1
             d = barrier[q] + 1
-            if cut and d >= k:
+            if d >= k:
                 break
             for p in pred[q]:
                 iv.scans[p, q] += 1
@@ -100,21 +97,20 @@ def bsdfs_counted(G, s, t, k, init=False, cut=True, cap=None):
         return sd
 
     try:
-        if init:
-            barrier[t] = 0
-            cascade(t)
+        barrier[t] = 0
+        cascade(t)
         search(s)
     except Enough:
         pass
     return outputs, calls, intervals
 
 
-def check(intervals, k, init):
+def check(intervals, k):
     """asserts the counts in every interval; returns the largest (entries of a node, visits of a node, scans of an edge) in one interval"""
     largest = [0, 0, 0]
     for iv in intervals:
         assert max(iv.entries.values(), default=0) <= 2, f"entries: {iv.entries.most_common(1)} at the same depth"
-        assert max(iv.visits.values(), default=0) <= 2 or init and all(n <= 2 for (z, h), n in iv.visits.items() if h >= 0), f"visits: {iv.visits.most_common(1)} at the same depth"
+        assert max(iv.visits.values(), default=0) <= 2, f"visits: {iv.visits.most_common(1)} at the same depth"
         for (x, y), n in iv.scans.items():
             budget = iv.E[x] + iv.D[y] + (x in iv.spine)
             assert n <= budget <= 2 * k, f"scans of ({x}, {y}): {n}, E + D + spine = {budget}, 2k = {2 * k}"
@@ -149,51 +145,29 @@ def gamma(c):
     return G
 
 
-def clique(c):
-    """the clique trap G_c: the complete digraph on 0..c-1 and an isolated target t = c"""
-    G = nx.complete_graph(c, create_using=nx.DiGraph)
-    G.add_node(c)
-    return G
-
-
 def main():
-    variants = [(False, False), (True, True)]
     runs, cap = 20_000, 1_000
-    print(f"random digraphs G(n, p), n = 4..15, p in [0, 1], k = 1..n, s and t uniform (s = t: cycles through s), {runs:,} per variant, each up to its {cap:,}th output:")
-    for init, cut in variants:
-        t0 = time.perf_counter()
-        ratio = [0.0, 0.0, 0.0]
-        for r in range(runs):
-            rng = random.Random(f"delay_counts:{r}")
-            n = rng.randint(4, 15)
-            G = nx.gnp_random_graph(n, rng.uniform(0, 1), seed=rng, directed=True)
-            k = rng.randint(1, n)
-            s, t = rng.choice(list(G)), rng.choice(list(G))
-            L = Logged(G)
-            outputs, calls, intervals = bsdfs_counted(G, s, t, k, init, cut, cap)
-            assert (outputs, calls) == (list(map(list, islice(bsdfs(L, s, t, k, init, cut), cap))), L.log), f"the counted copy differs from bsdfs.py: {s=} {t=} {k=} edges={list(G.edges)}"
-            largest = check(intervals, k, init)
-            ratio = [max(a, b / k) for a, b in zip(ratio, largest)]
-        print(f"  {init=}, {cut=}: the counts hold in every interval; at most {ratio[0]:.2f} k entries and {ratio[1]:.2f} k visits of a node, "
-              f"{ratio[2]:.2f} k scans of an edge in one interval; {time.perf_counter() - t0:.0f} s")
+    print(f"random digraphs G(n, p), n = 4..15, p in [0, 1], k = 1..n, s and t uniform (s = t: cycles through s), {runs:,} of them, each up to its {cap:,}th output:")
+    t0 = time.perf_counter()
+    ratio = [0.0, 0.0, 0.0]
+    for r in range(runs):
+        rng = random.Random(f"delay_counts:{r}")
+        n = rng.randint(4, 15)
+        G = nx.gnp_random_graph(n, rng.uniform(0, 1), seed=rng, directed=True)
+        k = rng.randint(1, n)
+        s, t = rng.choice(list(G)), rng.choice(list(G))
+        L = Logged(G)
+        outputs, calls, intervals = bsdfs_counted(G, s, t, k, cap)
+        assert (outputs, calls) == (list(map(list, islice(bsdfs(L, s, t, k), cap))), L.log), f"the counted copy differs from bsdfs.py: {s=} {t=} {k=} edges={list(G.edges)}"
+        largest = check(intervals, k)
+        ratio = [max(a, b / k) for a, b in zip(ratio, largest)]
+    print(f"  the counts hold in every interval; at most {ratio[0]:.2f} k entries and {ratio[1]:.2f} k visits of a node, "
+          f"{ratio[2]:.2f} k scans of an edge in one interval; {time.perf_counter() - t0:.0f} s")
 
-    print("gate traps Gamma_c with c = k: the most entries and visits of one node in one interval, over k")
+    print("gate traps Gamma_c with c = k: the most entries and visits of one node and the most scans of one edge in one interval, over k")
     for k in (8, 16, 32, 64, 128):
-        G = gamma(k)
-        for init, cut in variants:
-            entries, visits, scans = check(bsdfs_counted(G, "s", "t", k, init, cut)[2], k, init)
-            print(f"  k={k:3}  {init=!s:5}, {cut=!s:5}: entries {entries:3} = {entries / k:.3f} k, visits {visits:3} = {visits / k:.3f} k")
-
-
-    print("clique traps G_c (barriers from 0): no output, N(c, k) calls, delay c N(c, k), over k(n+m)")
-    for c in (10, 100, 1000):
-        G = clique(c)
-        for k in (2, 5):
-            L = Logged(G)
-            assert list(bsdfs(L, 0, c, k)) == []
-            N = k * c - k * (k + 1) // 2 + 1
-            assert len(L.log) == N and all(len(G.succ[v]) == c - 1 for v in L.log)
-            print(f"  c={c:4} k={k}: {N:,} calls, delay {c * N:,} = {c * N / (k * (c * c + 1)):.3f} k(n+m)")
+        entries, visits, scans = check(bsdfs_counted(gamma(k), "s", "t", k)[2], k)
+        print(f"  k={k:3}: entries {entries:3} = {entries / k:.3f} k, visits {visits:3} = {visits / k:.3f} k, scans {scans:3} = {scans / k:.3f} k")
 
 
 if __name__ == "__main__":

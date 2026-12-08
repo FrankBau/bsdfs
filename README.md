@@ -33,12 +33,12 @@ The paper's runs used Python 3.14.5 on Windows 11 (Intel Core i7-14700K), Networ
 
 | File | Contents |
 | --- | --- |
-| `bsdfs.py` | BS-DFS, the tight scheme; `init=True` adds the initial reverse BFS from `t`, the variant of the experiments |
+| `bsdfs.py` | BS-DFS, the tight scheme, with the initial reverse BFS from `t` and the cut of the cascades |
 | `bsdfs_loose.py`, `bsdfs_lazy.py` | the loose and the lazy scheme |
 | `bsdfs_trivial.py` | the trivial scheme, a depth-limited DFS: the reference of all self-checks, itself checked against NetworkX |
 | `simple_search.py` | LIST_PATHS of Rizzi, Sacomoto and Sagot (IWOCA 2014, Algorithm 1) for unweighted digraphs, the algorithm of the comparison |
 | `bcdfs.py` | BC-DFS of Peng et al. (VLDB Journal 2021), translated from their pseudocode, and its counterexamples |
-| `delay_counts.py` | the counts of the delay analysis in every interval; the gate traps and the clique traps |
+| `delay_counts.py` | the counts of the delay analysis in every interval; the gate traps |
 | `loose_breaker.py` | the graph family on which the loose and the lazy scheme lose the O(k(n+m)) delay |
 | `digraph.py` | the compact digraph and the table of the 20 real-world networks; reads them from `$DATAPATH` |
 | `download_networks.py` | downloads the 20 networks from KONECT and SNAP into `$DATAPATH/networks` |
@@ -56,12 +56,12 @@ Each file runs as a script; an assertion stops it if a claim fails.
 | Command | Checks | Time |
 | --- | --- | --- |
 | `python bsdfs_trivial.py` | the trivial scheme against NetworkX on 60,000 random digraphs (n = 2..7) | 5 s |
-| `python bsdfs.py` | BS-DFS against the trivial scheme on the same digraphs, with and without the initial BFS and the cut: the same outputs in the same order, the same calls | 6 s |
+| `python bsdfs.py` | BS-DFS against the trivial scheme on the same digraphs: the same outputs in the same order | 3 s |
 | `python simple_search.py` | LIST_PATHS against the trivial scheme | 4 s |
 | `python bsdfs_loose.py`, `python bsdfs_lazy.py` | the loose and the lazy scheme against the trivial scheme | 3 s each |
-| `python digraph.py` | BS-DFS (with and without the initial BFS) and LIST_PATHS on `Digraph` copies of the random digraphs | 6 s |
+| `python digraph.py` | BS-DFS and LIST_PATHS on `Digraph` copies of the random digraphs | 5 s |
 | `python bcdfs.py` | BC-DFS: the execution traces of the graphs X and Y in the paper's appendix, the missed path on X (and on a graph Z), the monotonicity violation on Y, and on random digraphs no wrong path but missed ones | 3 s |
-| `python delay_counts.py` | in every interval: at most two entries and two visits of a node per depth, at most 2k scans of an edge (20,000 random digraphs, for both the variant of the proofs and that of the experiments); the gate traps, on which the entries of a node in one interval approach 2k; the clique traps of the lemma | 3 min |
+| `python delay_counts.py` | in every interval: at most two entries and two visits of a node per depth, at most 2k scans of an edge (20,000 random digraphs, the initial BFS counted in the first interval); the gate traps, on which the entries of a node and the scans of an edge in one interval approach 2k | 1.5 min |
 | `python loose_breaker.py` | on the family G_k, the loose and the lazy scheme reach the lower bound of the appendix, Ω(k²(n+m)) successor scans between the two outputs, while the tight scheme stays within its bound | 1 s |
 | `python navigable_small_world_graph.py` | the Kleinberg generator: identical to NetworkX's with `offbyone=True`, and fitting the model's probabilities without it | 11 s |
 

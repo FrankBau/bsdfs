@@ -52,10 +52,7 @@ CAP = 100_000  # paths per run
 REPEATS = 3  # timing passes per instance and algorithm
 DRAWS = 1_000_000  # at most this many pairs per graph and k, then an error
 
-ALGOS = {
-    "simple_search": lambda G, s, t, k: simple_search(G, s, t, k),
-    "bsdfs": lambda G, s, t, k: bsdfs(G, s, t, k, init=True),
-}
+ALGOS = {"simple_search": simple_search, "bsdfs": bsdfs}
 
 
 def gnp(d):

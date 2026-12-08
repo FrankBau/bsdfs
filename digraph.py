@@ -159,8 +159,8 @@ if __name__ == "__main__":
         for G, s, t, k in bsdfs_trivial.random_instances(n, RUNS):
             D = Digraph.from_edges(G.edges, dim=n)
             expected = list(map(list, bsdfs_trivial.bsdfs_trivial(D, s, t, k)))
-            for name, got in [("bsdfs", bsdfs(D, s, t, k)), ("bsdfs init", bsdfs(D, s, t, k, init=True)), ("simple_search", simple_search(D, s, t, k))]:
+            for name, got in [("bsdfs", bsdfs(D, s, t, k)), ("simple_search", simple_search(D, s, t, k))]:
                 got = list(map(list, got))
                 assert got == expected, f"{name} {s=} {t=} {k=} edges={sorted(G.edges)}\n  got      {got}\n  expected {expected}"
             outputs += len(expected)
-        print(f"n={n}  {RUNS:,} random digraphs as Digraph ok: bsdfs, bsdfs with init and simple_search agree with bsdfs_trivial on {outputs:,} outputs.")
+        print(f"n={n}  {RUNS:,} random digraphs as Digraph ok: bsdfs and simple_search agree with bsdfs_trivial on {outputs:,} outputs.")

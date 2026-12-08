@@ -118,7 +118,7 @@ def run_network(code, folder, cpu):
             for s, t, d in Q:
                 if done and time.perf_counter() - tick > BUDGET:
                     break
-                oi, hi, ni, gi = measure(bsdfs(G, s, t, k, init=True), CAP)
+                oi, hi, ni, gi = measure(bsdfs(G, s, t, k), CAP)
                 os_, hs, ns, gs = measure(simple_search(G, s, t, k), CAP)
                 bad = (oi, hi) != (os_, hs)
                 records.writerow([k, s, t, d, os_, int(os_ == CAP), int(bad), ni, gi, ns, gs])
