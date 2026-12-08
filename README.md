@@ -46,8 +46,7 @@ The paper's runs used Python 3.14.5 on Windows 11 (Intel Core i7-14700K), Networ
 | `harness.py` | what the two experiments share: the distance test of the pair rule, pinning to cores, versions |
 | `networks.py`, `synth.py` | the experiments on the real-world networks and on the random graphs |
 | `plot_networks.py`, `plot_synth.py` | the paper's two figures of the experiments |
-| `results/` | the runs of the paper: their records and a `summary.md` each |
-| `figures/` | the paper's two figures, drawn from `results/` |
+| `results/` | the runs of the paper: their records, a `summary.md` and the figure drawn from them each |
 | `docs/` | the project page, https://frankbau.github.io/bsdfs/ |
 
 ## Checking the claims
@@ -87,10 +86,10 @@ Each file runs as a script; an assertion stops it if a claim fails.
 
 3. **Figures.**
 
-       python plot_networks.py [DIR]      # figures/fig_networks.pdf
-       python plot_synth.py [DIR ...]     # figures/fig_synth.pdf
+       python plot_networks.py DIR      # DIR/fig_networks.pdf and .png, DIR a run of networks.py
+       python plot_synth.py DIR         # DIR/fig_synth.pdf and .png, DIR a run of synth.py
 
-   Without `DIR` they draw the paper's figures from the paper's runs in `results/`.
+   Each draws the figure of one run into that run's folder; a model missing from a run of `synth.py` leaves its panel empty.
 
 The runs in `results/` were made with earlier versions of `networks.py` and `synth.py`, which had options for other experiments; each
 `summary.md` names the command. The present scripts run the same experiments without options, and were checked to draw the same graphs and

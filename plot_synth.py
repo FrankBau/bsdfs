@@ -2,23 +2,17 @@
 panel per model, one hose per graph size n = 10^3, 10^4, 10^5: the geometric mean of the per-instance speed-up over the graphs of a cell (one pair
 each), with a band from the 10% to the 90% quantile. Kleinberg's model has n = 1,024 and 99,856 (sides 32 and 316) in place of 10^3 and 10^5.
 
-    python plot_synth.py [DIR ...]      writes figures/fig_synth.pdf and .png; DIR: results folders of synth.py, default the paper's
+    python plot_synth.py DIR      writes DIR/fig_synth.pdf and .png; DIR: a results folder of synth.py
 
-Each model's CSV comes from the last DIR that has it: the paper's Kleinberg graphs come from a later run than the other models.
-A dashed segment leads into a cell where more than half of the instances stopped at the cap.
+A model without a CSV in DIR leaves its panel empty. A dashed segment leads into a cell where more than half of the instances stopped at the cap.
 """
 
 import csv
-import sys
-from pathlib import Path
 
-from plot_networks import DASHED, FAST, INK, INK2, MARKERS, OTHER, SLOTS, axis_k, hose, sample, save, style  # first: it selects the backend and the sizes
+from plot_networks import DASHED, FAST, INK, INK2, MARKERS, OTHER, SLOTS, axis_k, folder_arg, hose, sample, save, style  # first: it selects the backend and the sizes
 
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
-
-HERE = Path(__file__).parent
-PAPER = [HERE / "results" / "2026-12-05_073922_synth-st", HERE / "results" / "2026-12-06_220834_synth-st"]  # the runs of the paper
 
 MODELS = [  # CSV name, panel title
     ("gnp_d4", "Directed G(n, p), d = 4"),
@@ -46,17 +40,19 @@ def load(path):
 
 
 def main():
-    folders = [Path(x) for x in sys.argv[1:]] or PAPER
+    folder = folder_arg("plot_synth.py")
     fig, axes = plt.subplots(3, 2, figsize=(6.6, 5.9), sharex=True, sharey=True)
     graphs = set()  # instances per cell, for the key
     for ax, (name, title) in zip(axes.flat, MODELS):
         style(ax)
-        cells = load(next(f / f"{name}.csv" for f in reversed(folders) if (f / f"{name}.csv").exists()))
+        ax.set_title(title, loc="left", color=INK, pad=3)
+        axis_k(ax)
+        if not (folder / f"{name}.csv").exists():
+            continue
+        cells = load(folder / f"{name}.csv")
         for n in sorted(n for n in cells if n in SIZES):
             graphs |= {len(v) for v in cells[n].values()}
             hose(ax, sorted(cells[n]), cells[n], SLOTS[SIZES[n]], MARKERS[SIZES[n]])
-        ax.set_title(title, loc="left", color=INK, pad=3)
-        axis_k(ax)
     for ax in axes[-1]:
         ax.set_xlabel("k")
     fig.supylabel(f"speed-up of {FAST} over {OTHER} per instance (time)", x=0.01, fontsize=9, color=INK2)
@@ -68,7 +64,7 @@ def main():
     fig.tight_layout(pad=0.4, w_pad=1.0, h_pad=1.2, rect=(0, 0.13, 1, 1))
     fig.legend(sizes, LABELS, loc="lower center", ncol=3, frameon=False, handlelength=1.8, columnspacing=2.5, borderaxespad=0, bbox_to_anchor=(0.5, 0.075))
     fig.legend(keys, texts, loc="lower center", ncol=3, frameon=False, handlelength=1.8, columnspacing=1.6, borderaxespad=0, bbox_to_anchor=(0.5, 0.0))
-    save(fig, "fig_synth")
+    save(fig, folder, "fig_synth")
 
 
 if __name__ == "__main__":

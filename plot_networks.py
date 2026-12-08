@@ -2,7 +2,7 @@
 networks, one line per network: the geometric mean of the per-pair speed-up (the time of LIST_PATHS over that of BS-DFS), with a band from the
 10% to the 90% quantile of the pairs.
 
-    python plot_networks.py [DIR]      writes figures/fig_networks.pdf and .png; DIR: a results folder of networks.py, default the paper's
+    python plot_networks.py DIR      writes DIR/fig_networks.pdf and .png; DIR: a results folder of networks.py
 
 An open marker: the time budget stopped the network at this k (fewer pairs than the others). A dashed segment leads into a k where more than half
 of the pairs stopped at the cap: there the time to the first 100,000 paths (the same paths in both algorithms) is measured, not a full enumeration.
@@ -22,10 +22,6 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 from matplotlib.ticker import FixedLocator, NullLocator
-
-HERE = Path(__file__).parent
-PAPER = HERE / "results" / "2026-12-03_070208_time-st"  # the run of the paper
-FIGURES = HERE / "figures"
 
 FAST, OTHER = "BS-DFS", "LIST_PATHS"  # the algorithms' names in the figures
 GROUPS = [
@@ -106,16 +102,23 @@ def sample(**kw):
     return plt.Line2D([], [], **{"color": INK2, "marker": "o", "markersize": 4.5, "linewidth": 1.5, "markeredgecolor": "white", "markeredgewidth": 0.6, **kw})
 
 
-def save(fig, name):
-    FIGURES.mkdir(exist_ok=True)
+def save(fig, folder, name):
     for ext in ("pdf", "png"):
-        fig.savefig(FIGURES / f"{name}.{ext}")
+        fig.savefig(folder / f"{name}.{ext}")
     plt.close(fig)
-    print(FIGURES / f"{name}.pdf")
+    print(folder / f"{name}.pdf")
+
+
+def folder_arg(script):
+    """the results folder named on the command line"""
+    if len(sys.argv) != 2 or not Path(sys.argv[1]).is_dir():
+        sys.exit(f"usage: python {script} DIR, DIR a results folder")
+    return Path(sys.argv[1])
 
 
 def main():
-    data = load(Path(sys.argv[1]) if len(sys.argv) > 1 else PAPER)
+    folder = folder_arg("plot_networks.py")
+    data = load(folder)
     pairs = max(len(cells) for byk in data.values() for cells in byk.values())
     fig, axes = plt.subplots(4, 2, figsize=(6.6, 7.1), sharex=True, sharey=True)
     for ax, (group, codes) in zip(axes.flat, GROUPS):
@@ -141,7 +144,7 @@ def main():
         ax.tick_params(labelbottom=True)
     fig.supylabel(f"speed-up of {FAST} over {OTHER} per pair (time)", x=0.01, fontsize=9, color=INK2)
     fig.tight_layout(pad=0.4, w_pad=1.0, h_pad=0.3)
-    save(fig, "fig_networks")
+    save(fig, folder, "fig_networks")
 
 
 if __name__ == "__main__":
