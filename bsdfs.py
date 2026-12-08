@@ -9,14 +9,15 @@ G needs only G.succ[v] and G.pred[v], iterables of node ids: a Digraph (digraph.
 O(1) membership tests.
 
 The initial reverse BFS: before the search, the cascade of t (with the stack empty) sets the barriers to the distances to t, up to distance
-k - 1; all other barriers stay k + 1. The barriers are a defaultdict, so the nodes this BFS does not reach cost no initialization step. The first
-descent thus enters only nodes close enough to t.
+k - 1; all other barriers stay k, which blocks a node at every depth (no test barrier[w] + h < k with h >= 0 passes). So the barriers start as
+min(dist(., t), k): edge-consistent, and a lower bound on the distance to t. They are a defaultdict, so the nodes this BFS does not reach cost no
+initialization step. The first descent thus enters only nodes close enough to t.
 
-The cut: a cascade stops at the first q with barrier[q] + 1 >= k. From such a q it could write only values >= k, and no test barrier[w] + h < k
-(h >= 0) passes for those; a cascade that lowers a node below k does so whether it held k or k + 1. Every later q has such a barrier too: a
-cascade is a BFS, a node enters the queue at most once and with the barrier of the node that enqueued it plus 1, so the barriers along the queue
-ascend (as in the reverse BFS of simple_search.py, which stops at its budget the same way). So the cut changes no call and no output, only the
-pre(q) scans that could not matter.
+The cut: a cascade stops at the first q with barrier[q] + 1 >= k. Every barrier is at most k: it starts at most k, a fruitful return writes
+sd <= k, a fruitless one k + 1 - h <= k (h >= 1; s is never written), and a cascade only lowers. So from such a q a cascade would lower no node,
+and neither from any later q: a cascade is a BFS, a node enters the queue at most once and with the barrier of the node that enqueued it plus 1,
+so the barriers along the queue ascend (as in the reverse BFS of simple_search.py, which stops at its budget the same way). The cut changes no
+barrier, no call and no output; it skips only dequeues and pre(q) scans that write nothing.
 
 Run this file directly for a self-check against bsdfs_trivial.py (a depth-limited DFS) on random digraphs:
 
@@ -28,7 +29,7 @@ from collections import defaultdict, deque
 def bsdfs(G, s, t, k):
     """tight scheme (original BSDFS) with the initial reverse BFS from t and the cut of the cascades"""
     succ, pred = G.succ, G.pred
-    barrier = defaultdict(lambda: k + 1)  # k + 1 until the initial BFS or a cascade lowers it
+    barrier = defaultdict(lambda: k)  # k (blocked at every depth) until the initial BFS or a cascade lowers it
     S = {}  # stack: the path as ordered dict keys, O(1) membership
 
     def cascade(v):
@@ -37,7 +38,7 @@ def bsdfs(G, s, t, k):
             q = queue.popleft()
             d = barrier[q] + 1
             if d >= k:
-                break  # the cut: it could write only values >= k, which no test sees, and so could every later q (the queue ascends)
+                break  # the cut: no barrier exceeds k, so neither this q nor any later one (the queue ascends) could lower a node
             for p in pred[q]:
                 if barrier[p] > d and p not in S:
                     barrier[p] = d

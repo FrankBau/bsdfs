@@ -45,7 +45,7 @@ def bsdfs_counted(G, s, t, k, cap=None):
     """the outputs of bsdfs(G, s, t, k), the calls (the nodes entered, in order) and the intervals (Interval, one per interval);
     cap: stop at this output (the intervals closed by then are complete)"""
     succ, pred = G.succ, G.pred
-    barrier = defaultdict(lambda: k + 1)
+    barrier = defaultdict(lambda: k)
     S = {}
     outputs, calls, intervals = [], [], [Interval(())]
 
