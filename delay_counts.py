@@ -86,8 +86,6 @@ def bsdfs_counted(G, s, t, k, cap=None):
                 elif w not in S:
                     d = search(w)
                     sd = min(sd, d + 1)
-        if v == s:
-            return
         if sd < k + 1:
             barrier[v] = sd
             cascade(v)

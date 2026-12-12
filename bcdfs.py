@@ -92,8 +92,6 @@ def traced(G, s, t, k):
 
 
 def main():
-    import random
-
     import networkx as nx
 
     from bsdfs_trivial import bsdfs_trivial, random_instances

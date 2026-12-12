@@ -24,6 +24,7 @@ Run this file directly for a self-check of the algorithms on Digraph copies of r
 
 import os
 from collections import namedtuple
+from itertools import pairwise
 from pathlib import Path
 
 import numpy as np
@@ -78,7 +79,7 @@ class Digraph:
         def tuples(off, flat):
             flat = ids[flat].tolist()
             off = off.tolist()
-            return [tuple(flat[a:b]) for a, b in zip(off, off[1:])]  # tuple([]) is the shared ()
+            return [tuple(flat[a:b]) for a, b in pairwise(off)]  # tuple([]) is the shared ()
 
         used = np.flatnonzero((np.diff(succ_off) > 0) | (np.diff(pred_off) > 0))
         return cls(tuples(succ_off, succ), tuples(pred_off, pred), ids[used].tolist(), int(succ_off[-1]))

@@ -11,6 +11,7 @@ import csv
 
 from plot_networks import DASHED, FAST, INK, INK2, MARKERS, OTHER, SLOTS, axis_k, folder_arg, hose, sample, save, style  # first: it selects the backend and the sizes
 
+# isort: split
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 

@@ -224,7 +224,7 @@ def main():
                 w = csv.DictWriter(f, fieldnames=list(records[0]))
                 w.writeheader()
                 w.writerows(records)
-            per = lambda c: sum(c(r) for r in records) // len(ALGOS)
+            per = lambda c: sum(c(r) for r in records) // len(ALGOS)  # used in this iteration only  # noqa: B023
             md.write(f"- {model}: {per(lambda r: 1):,} instances, {per(lambda r: r['outputs']):,} paths, {per(lambda r: r['status'] == 'cutoff'):,} stopped at {CAP:,}; {time.perf_counter() - t0:.0f} s\n")
             md.flush()
         md.write(f"\nFinished {time.strftime('%Y-%m-%d %H:%M:%S')}.\n")

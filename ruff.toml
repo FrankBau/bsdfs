@@ -1,0 +1,2 @@
+# ruff check for this folder, from wherever it runs: its modules are first-party (so imports keep their groups), and lines keep their natural width
+line-length = 250

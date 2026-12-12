@@ -40,8 +40,6 @@ def bsdfs_loose(G, s, t, k):
                     d = yield from search(w)
                     sd = min(sd, d + 1)
 
-        if v == s:
-            return
         if sd < k + 1:
             barrier[v] = 0
             reset(v)

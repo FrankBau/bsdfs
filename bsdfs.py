@@ -13,11 +13,12 @@ k - 1; all other barriers stay k, which blocks a node at every depth (no test ba
 min(dist(., t), k): edge-consistent, and a lower bound on the distance to t. They are a defaultdict, so the nodes this BFS does not reach cost no
 initialization step. The first descent thus enters only nodes close enough to t.
 
-The cut: a cascade stops at the first q with barrier[q] + 1 >= k. Every barrier is at most k: it starts at most k, a fruitful return writes
-sd <= k, a fruitless one k + 1 - h <= k (h >= 1; s is never written), and a cascade only lowers. So from such a q a cascade would lower no node,
-and neither from any later q: a cascade is a BFS, a node enters the queue at most once and with the barrier of the node that enqueued it plus 1,
-so the barriers along the queue ascend (as in the reverse BFS of simple_search.py, which stops at its budget the same way). The cut changes no
-barrier, no call and no output; it skips only dequeues and pre(q) scans that write nothing.
+The cut: a cascade stops at the first q with barrier[q] + 1 >= k. While a cascade runs, every barrier is at most k: it starts at most k, a
+fruitful return writes sd <= k, a fruitless one k + 1 - h <= k (h >= 1), and a cascade only lowers; only the fruitless return of s writes k + 1,
+as the last write of the run. So from such a q a cascade would lower no node, and neither from any later q: a cascade is a BFS, a node enters the
+queue at most once and with the barrier of the node that enqueued it plus 1, so the barriers along the queue ascend (as in the reverse BFS of
+simple_search.py, which stops at its budget the same way). The cut changes no barrier, no call and no output; it skips only dequeues and pre(q)
+scans that write nothing.
 
 Run this file directly for a self-check against bsdfs_trivial.py (a depth-limited DFS) on random digraphs:
 
@@ -25,6 +26,7 @@ Run this file directly for a self-check against bsdfs_trivial.py (a depth-limite
 """
 
 from collections import defaultdict, deque
+
 
 def bsdfs(G, s, t, k):
     """tight scheme (original BSDFS) with the initial reverse BFS from t and the cut of the cascades"""
@@ -57,8 +59,6 @@ def bsdfs(G, s, t, k):
                     d = yield from search(w)
                     sd = min(sd, d + 1)
 
-        if v == s:
-            return
         if sd < k + 1:
             barrier[v] = sd
             cascade(v)
