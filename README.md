@@ -91,10 +91,10 @@ Each file runs as a script; an assertion stops it if a claim fails.
 
    Each draws the figure of one run into that run's folder; a model missing from a run of `synth.py` leaves its panel empty.
 
-The runs in `results/` were made with earlier versions of `networks.py` and `synth.py`, which had options for other experiments; each
-`summary.md` names the command. The present scripts run the same experiments without options, and were checked to draw the same graphs and
-pairs and to find the same numbers of paths. The Kleinberg graphs of the paper come from a separate run (`2026-12-06_220834_synth-st`), after
-NetworkX's generator had been replaced by `navigable_small_world_graph.py`.
+The run of `synth.py` in `results/` was made with the present code. The run of `networks.py` was made with an earlier version, which had
+options for other experiments (its `summary.md` names the command), and whose BS-DFS returned from the initial call right after its loop,
+without the barrier write and the cascade at s: work after the last path, which a capped run never reaches. The present `networks.py` runs
+the same experiment without options, and was checked to draw the same pairs and to find the same numbers of paths.
 
 ## Earlier versions
 
