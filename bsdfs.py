@@ -13,12 +13,13 @@ k - 1; all other barriers stay k, which blocks a node at every depth (no test ba
 min(dist(., t), k): edge-consistent, and a lower bound on the distance to t. They are a defaultdict, so the nodes this BFS does not reach cost no
 initialization step. The first descent thus enters only nodes close enough to t.
 
-The cut: a cascade stops at the first q with barrier[q] + 1 >= k. While a cascade runs, every barrier is at most k: it starts at most k, a
-fruitful return writes sd <= k, a fruitless one k + 1 - h <= k (h >= 1), and a cascade only lowers; only the fruitless return of s writes k + 1,
-as the last write of the run. So from such a q a cascade would lower no node, and neither from any later q: a cascade is a BFS, a node enters the
-queue at most once and with the barrier of the node that enqueued it plus 1, so the barriers along the queue ascend (as in the reverse BFS of
-simple_search.py, which stops at its budget the same way). The cut changes no barrier, no call and no output; it skips only dequeues and pre(q)
-scans that write nothing.
+The cut: the cascade of a call at depth h stops at the first q with barrier[q] + 1 >= k - h; the initial BFS, with the stack empty, at the first
+q with barrier[q] + 1 >= k. A cascade is a BFS: a node enters the queue at most once, with the barrier of the node that enqueued it plus 1, so the
+barriers along the queue ascend (as in the reverse BFS of simple_search.py, which stops at its budget the same way). So the cut changes no
+barrier, no call and no output, provided no cascade of a call at depth h lowers a node to k - h or more; it skips only dequeues and pre(q) scans
+that write nothing. For the initial BFS this holds as all barriers start at k. For the cascades after fruitful returns it was checked on about a
+million random digraphs (n = 4..12); a proof from edge consistency is not in the paper yet. (A cut at k instead is safe because no barrier
+exceeds k while a cascade runs.) Most fruitful calls return sd >= k - h - 1, and then their cascade stops at its first dequeue.
 
 Run this file directly for a self-check against bsdfs_trivial.py (a depth-limited DFS) on random digraphs:
 
@@ -34,13 +35,13 @@ def bsdfs(G, s, t, k):
     barrier = defaultdict(lambda: k)  # k (blocked at every depth) until the initial BFS or a cascade lowers it
     S = {}  # stack: the path as ordered dict keys, O(1) membership
 
-    def cascade(v):
+    def cascade(v, cut):
         queue = deque([v])
         while queue:
             q = queue.popleft()
             d = barrier[q] + 1
-            if d >= k:
-                break  # the cut: no barrier exceeds k, so neither this q nor any later one (the queue ascends) could lower a node
+            if d >= cut:
+                break  # the cut (see above): the queue ascends, so no later q could lower a node either
             for p in pred[q]:
                 if barrier[p] > d and p not in S:
                     barrier[p] = d
@@ -61,7 +62,7 @@ def bsdfs(G, s, t, k):
 
         if sd < k + 1:
             barrier[v] = sd
-            cascade(v)
+            cascade(v, k - h)
         else:
             barrier[v] = k + 1 - h
 
@@ -69,7 +70,7 @@ def bsdfs(G, s, t, k):
         return sd
 
     barrier[t] = 0
-    cascade(t)  # the initial reverse BFS: the stack is empty, a BFS from t to distance k - 1
+    cascade(t, k)  # the initial reverse BFS: the stack is empty, a BFS from t to distance k - 1
     yield from search(s)
 
 
