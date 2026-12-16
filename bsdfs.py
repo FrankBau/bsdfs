@@ -15,7 +15,7 @@ initialization step. The first descent thus enters only nodes close enough to t.
 
 The cut: the cascade of a call at depth h stops at the first q with barrier[q] + 1 >= k - h; the initial BFS, with the stack empty, at the first
 q with barrier[q] + 1 >= k. A cascade is a BFS: a node enters the queue at most once, with the barrier of the node that enqueued it plus 1, so the
-barriers along the queue ascend (as in the reverse BFS of simple_search.py, which stops at its budget the same way). So the cut changes no
+barriers along the queue ascend (as in the reverse BFS of flashlight.py, which stops at its budget the same way). So the cut changes no
 barrier, no call and no output, provided no cascade of a call at depth h lowers a node to k - h or more; it skips only dequeues and pre(q) scans
 that write nothing. For the initial BFS this holds as all barriers start at k. For the cascades after fruitful returns it was checked on about a
 million random digraphs (n = 4..12); a proof from edge consistency is not in the paper yet. (A cut at k instead is safe because no barrier

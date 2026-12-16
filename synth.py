@@ -1,4 +1,4 @@
-"""The experiment on random graphs of the paper (Section 9): BS-DFS against LIST_PATHS on four models of random digraphs.
+"""The experiment on random graphs of the paper (Section 9): BS-DFS against FLASHLIGHT on four models of random digraphs.
 
     python synth.py        writes results/<date>_<time>_synth/; about 27 h with 8 worker processes on an i7-14700K
 
@@ -17,7 +17,7 @@ with the garbage collector off and stopped after CAP paths. The reported time is
 The graphs of a model are distributed over worker processes, one per performance core, each pinned to its core (see harness.p_cores), while
 this process builds the graphs on the remaining cores.
 
-Output: per model <model>.csv, one line per instance and algorithm (simple_search = LIST_PATHS, bsdfs = BS-DFS with its initial reverse BFS):
+Output: per model <model>.csv, one line per instance and algorithm (algo flashlight = FLASHLIGHT, bsdfs = BS-DFS with its initial reverse BFS):
 instance, n, m, k, algo, time (s, the minimum), outputs, status (cutoff if the run stopped at CAP), the model's parameters, s, t, dist, draws
 (the pairs drawn until this one), time_1, time_2, time_3 (the rounds); and summary.md: the versions, the settings, per model its instances and time.
 """
@@ -40,9 +40,9 @@ import numpy as np
 
 from bsdfs import bsdfs
 from digraph import Digraph, csr
+from flashlight import flashlight
 from harness import distance, p_cores, pin, versions
 from navigable_small_world_graph import navigable_small_world_graph
-from simple_search import simple_search
 
 K = range(3, 16)
 SIZES = (100_000, 10_000, 1_000)  # n, the largest first, so that the long tasks start early
@@ -52,7 +52,7 @@ CAP = 100_000  # paths per run
 REPEATS = 3  # timing passes per instance and algorithm
 DRAWS = 1_000_000  # at most this many pairs per graph and k, then an error
 
-ALGOS = {"simple_search": simple_search, "bsdfs": bsdfs}
+ALGOS = {"flashlight": flashlight, "bsdfs": bsdfs}
 
 
 def gnp(d):

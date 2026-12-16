@@ -1,4 +1,4 @@
-"""The paper's figure of the experiment on random graphs, in the style of plot_networks.py: the speed-up of BS-DFS over LIST_PATHS against k, one
+"""The paper's figure of the experiment on random graphs, in the style of plot_networks.py: the speed-up of BS-DFS over FLASHLIGHT against k, one
 panel per model, one hose per graph size n = 10^3, 10^4, 10^5: the geometric mean of the per-instance speed-up over the graphs of a cell (one pair
 each), with a band from the 10% to the 90% quantile. Kleinberg's model has n = 1,024 and 99,856 (sides 32 and 316) in place of 10^3 and 10^5.
 
@@ -28,15 +28,16 @@ LABELS = ["n = 10³", "n = 10⁴", "n = 10⁵"]
 
 
 def load(path):
-    """{n: {k: [(speed-up, capped), ...]}} from a synth.py CSV, one line per instance and algorithm"""
+    """{n: {k: [(speed-up, capped), ...]}} from a synth.py CSV, one line per instance and algorithm; FLASHLIGHT's lines have the algo
+    flashlight, or simple_search, its former name, in the runs in results/"""
     inst = {}
     with open(path, newline="") as f:
         for r in csv.DictReader(f):
             inst.setdefault(r["instance"], {})[r["algo"]] = r
     cells = {}
     for d in inst.values():
-        S, I = d["simple_search"], d["bsdfs"]
-        cells.setdefault(int(S["n"]), {}).setdefault(int(S["k"]), []).append((float(S["time"]) / float(I["time"]), S["status"] == "cutoff"))
+        F, B = d.get("flashlight") or d["simple_search"], d["bsdfs"]
+        cells.setdefault(int(F["n"]), {}).setdefault(int(F["k"]), []).append((float(F["time"]) / float(B["time"]), F["status"] == "cutoff"))
     return cells
 
 

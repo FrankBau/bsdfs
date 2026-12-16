@@ -1,5 +1,5 @@
-"""The paper's figure of the experiment on the real-world networks: the speed-up of BS-DFS over LIST_PATHS against k, one panel per group of
-networks, one line per network: the geometric mean of the per-pair speed-up (the time of LIST_PATHS over that of BS-DFS), with a band from the
+"""The paper's figure of the experiment on the real-world networks: the speed-up of BS-DFS over FLASHLIGHT against k, one panel per group of
+networks, one line per network: the geometric mean of the per-pair speed-up (the time of FLASHLIGHT over that of BS-DFS), with a band from the
 10% to the 90% quantile of the pairs.
 
     python plot_networks.py DIR      writes DIR/fig_networks.pdf and .png; DIR: a results folder of networks.py
@@ -23,7 +23,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 from matplotlib.ticker import FixedLocator, NullLocator
 
-FAST, OTHER = "BS-DFS", "LIST_PATHS"  # the algorithms' names in the figures
+FAST, OTHER = "BS-DFS", "FLASHLIGHT"  # the algorithms' names in the figures
 GROUPS = [
     ("Roads", ["R0", "R1", "RD"]),
     ("Citation", ["CS", "PC"]),

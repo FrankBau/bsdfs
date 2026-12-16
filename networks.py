@@ -1,10 +1,10 @@
-"""The experiment on the real-world networks of the paper (Section 9): BS-DFS against LIST_PATHS on the 20 networks of digraph.py.
+"""The experiment on the real-world networks of the paper (Section 9): BS-DFS against FLASHLIGHT on the 20 networks of digraph.py.
 
     python networks.py        writes results/<date>_<time>_networks/; about 46 h with 8 networks in parallel on an i7-14700K
 
 The networks are read from $DATAPATH (see digraph.py). For each network and each k in K, PAIRS pairs (s, t) are drawn: s and t uniform over the
 nodes with at least one arc, from the random sequence splitmix64(SEED), drawn again if s = t or if the distance from s to t exceeds k. The sequence
-restarts for every k. For each pair, BS-DFS (with its initial reverse BFS) and then LIST_PATHS run, each stopped after CAP paths; they must output
+restarts for every k. For each pair, BS-DFS (with its initial reverse BFS) and then FLASHLIGHT run, each stopped after CAP paths; they must output
 the same paths in the same order (compared by an order-sensitive hash). The clock runs only while an algorithm computes its next path.
 The pairs of one network and one k have a time budget of BUDGET seconds: once it is used up, no further pair is started, and the network's
 larger k are skipped.
@@ -13,7 +13,7 @@ The networks run in parallel, each in a process of its own, pinned to a performa
 
 Output, per network:
     <code>.csv     one line per k and pair: k, s, t, dist, outputs, capped (1 if the run stopped at CAP), mismatch (1 if the outputs differ),
-                   I_ns and I_gap for BS-DFS, S_ns and S_gap for LIST_PATHS: the time in ns and the largest time between two consecutive
+                   I_ns and I_gap for BS-DFS, S_ns and S_gap for FLASHLIGHT: the time in ns and the largest time between two consecutive
                    outputs (start and end included)
     <code>.txt     one line per k: the pairs drawn and run, the paths, and the geometric mean of the speed-up S/I over the pairs
 and summary.md: the versions, the settings, the lines of all networks, start and end.
@@ -34,8 +34,8 @@ from time import perf_counter_ns
 
 import digraph
 from bsdfs import bsdfs
+from flashlight import flashlight
 from harness import distance, p_cores, pin, versions
-from simple_search import simple_search
 
 K = range(3, 16)
 PAIRS = 250
@@ -119,7 +119,7 @@ def run_network(code, folder, cpu):
                 if done and time.perf_counter() - tick > BUDGET:
                     break
                 oi, hi, ni, gi = measure(bsdfs(G, s, t, k), CAP)
-                os_, hs, ns, gs = measure(simple_search(G, s, t, k), CAP)
+                os_, hs, ns, gs = measure(flashlight(G, s, t, k), CAP)
                 bad = (oi, hi) != (os_, hs)
                 records.writerow([k, s, t, d, os_, int(os_ == CAP), int(bad), ni, gi, ns, gs])
                 f.flush()

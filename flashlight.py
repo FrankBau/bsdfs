@@ -1,20 +1,20 @@
-"""Algorithm of Rizzi, Sacomoto and Sagot
-"Efficiently Listing Bounded Length st-Paths", IWOCA 2014, Algorithm 1 for unweighted digraphs. 
+"""Python implementation of Algorithm 1 for unweighted digraphs
 
-Implementation from 
+from Rizzi, Sacomoto and Sagot
+"Efficiently Listing Bounded Length st-Paths", IWOCA 2014,
 
-    simple_search(G, s, t, k)
+    flashlight(G, s, t, k)
 
 enumerates every simple path from s to t in the directed graph G that uses at most k edges, in lexicographic order of the successor lists, with
 O(k(n+m)) delay. Each call at a node v runs a reverse breadth-first search from t that avoids the nodes of the current path and stops at the
-remaining length; it continues only with the successors of v that this search reached. Called as simple_search(G, s, s, k) it enumerates the
+remaining length; it continues only with the successors of v that this search reached. Called as flashlight(G, s, s, k) it enumerates the
 simple cycles through s.
 
 G needs only G.succ[v] and G.pred[v], iterables of node ids: a Digraph (digraph.py) or a NetworkX DiGraph. k >= 1 is assumed.
 
 Run this file directly for a self-check against bsdfs_trivial.py on random digraphs:
 
-    python simple_search.py
+    python flashlight.py
 """
 
 import sys
@@ -23,7 +23,7 @@ from collections import deque
 sys.setrecursionlimit(100_000)
 
 
-def simple_search(G, s, t, k):
+def flashlight(G, s, t, k):
     """Enumerate all simple s-t paths in G of bounded length k, s==t yields cycles."""
     succ, pred = G.succ, G.pred
 
@@ -75,7 +75,7 @@ if __name__ == "__main__":
         for G, s, t, k in bsdfs_trivial.random_instances(n, RUNS):
             # both enumerators scan successors in adjacency order, so the
             # outputs must agree element by element, not just as sets
-            got = list(map(list, simple_search(G, s, t, k)))
+            got = list(map(list, flashlight(G, s, t, k)))
             expected = list(map(list, bsdfs_trivial.bsdfs_trivial(G, s, t, k)))
             assert got == expected, f"{s=} {t=} {k=} edges={sorted(G.edges)}\n  got      {got}\n  expected {expected}"
             if s == t:
