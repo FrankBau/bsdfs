@@ -18,8 +18,8 @@ Output, per network:
                    I_ns and I_gap for BS-DFS, S_ns and S_gap for FLASHLIGHT: the time in ns and the largest time between two consecutive
                    outputs (start and end included); then I_1e2, I_1e3, ... for BS-DFS and S_1e2, S_1e3, ... for FLASHLIGHT: the time in ns
                    to the first 10^j paths, for each 10^j from 100 below CAP (empty if the run had fewer paths)
-    <code>.txt     one line per k: the pairs drawn and run, the paths, and the geometric mean of the speed-up S/I over the pairs, also at
-                   the first 10^j paths over the pairs that reached them
+    <code>.txt     one line per k: the pairs drawn and run, the paths, and the geometric mean of the speed-up S/I over the pairs, also as a
+                   run with the cap 10^j would measure it (the time to the first 10^j paths, or to all of them if there are fewer)
 and summary.md: the versions, the settings, the lines of all networks, start and end.
 """
 
@@ -128,7 +128,7 @@ def run_network(code, folder, cpu):
             tick = time.perf_counter()
             done = outputs = capped = mismatch = 0
             speedups = []
-            at = [[] for _ in marks]  # the speed-ups at the first 10^j paths
+            at = [[] for _ in marks]  # the speed-ups at the cap 10^j
             for s, t, d in Q:
                 if done and time.perf_counter() - tick > BUDGET:
                     break
@@ -138,13 +138,13 @@ def run_network(code, folder, cpu):
                 records.writerow([k, s, t, d, os_, int(os_ == CAP), int(bad), ni, gi, ns, gs, *pad(mi), *pad(ms)])
                 f.flush()
                 speedups.append(ns / ni)
-                for x, y, a in zip(mi, ms, at):
-                    a.append(y / x)
+                for i, a in enumerate(at):
+                    a.append((ms[i] if i < len(ms) else ns) / (mi[i] if i < len(mi) else ni))
                 done += 1
                 outputs += os_
                 capped += os_ == CAP
                 mismatch += bad
-            early = f", at the first {'/'.join(f'1e{j}' for j in MARKS)} paths {'/'.join(f'{geo(a):.2f}' if a else '-' for a in at)} ({'/'.join(str(len(a)) for a in at)} pairs)" if MARKS else ""
+            early = f" (at the caps {'/'.join(f'1e{j}' for j in MARKS)}: {'/'.join(f'{geo(a):.2f}' for a in at)})" if MARKS and speedups else ""
             say(f"k={k:2}: {done} of {len(Q)} pairs ({drawn:,} drawn; dist {dists}), {outputs:,} paths, {capped} capped, {mismatch} mismatches, "
                 f"speed-up S/I geo {geo(speedups) if speedups else math.nan:.2f}{early} in {time.perf_counter() - tick:,.0f} s")
             if len(Q) < PAIRS:

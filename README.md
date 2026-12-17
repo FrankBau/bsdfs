@@ -2,7 +2,7 @@
 
 The code, checks and experimental results of the paper
 
-> Frank Bauernöppel and Jörg-Rüdiger Sack: *Edge-Consistent Barriers for Enumerating Length-Bounded Simple Paths and Cycles in Directed Graphs.*
+> Frank Bauernöppel and Jörg-Rüdiger Sack: *Bounded-Scope Depth-First Search (BS-DFS) — Enumerating Length-Bounded Simple s-t Paths in Directed Graphs using Edge-Consistent Barriers.*
 > Revised version, submitted to the Journal of Graph Algorithms and Applications (JGAA), 2026.
 
 `bsdfs(G, s, t, k)` enumerates all simple paths from `s` to `t` with at most `k` edges in a directed graph `G`, with delay O(k(n+m)) between
