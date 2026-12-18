@@ -7,7 +7,8 @@
     bcdfs(G, s, t, k)
 
 yields simple s-t paths of length at most k in the NetworkX DiGraph G, with the original control flow. It is sound, but not complete: it can
-miss paths (Section 8 of our paper).
+miss paths (Section 8 of our paper). With kick_start_fix=True, a fruitful return first sets bar[u] := k + 1, so that its UpdateBarrier passes
+the guard at u: the fix of Section 8.1, which makes BC-DFS complete.
 
 Run this file directly to reproduce the paper's claims on BC-DFS:
 
@@ -18,13 +19,16 @@ Run this file directly to reproduce the paper's claims on BC-DFS:
 - graph Y (s = E, t = C, k = 6): the trace of the appendix, in which node F is unstacked fruitless twice within one interval (between two
   outputs), the second time on a longer stack: the monotonicity claim of the delay analysis fails;
 - graph Z (s = s, t = t, k = 5): BC-DFS misses the path s d z b a t;
-- random digraphs (as in the self-checks of bsdfs.py): BC-DFS never outputs a wrong path, but misses paths on some of them.
+- random digraphs (as in the self-checks of bsdfs.py): BC-DFS never outputs a wrong path, but misses paths on some of them;
+- with the kick-start fix: every path of X, Z and the random digraphs, in the order of the trivial scheme; on Y, node F is still unstacked
+  fruitless twice within one interval, the second time on a longer stack.
 """
 
 
-def bcdfs(G, s, t, k, trace=None, unstacked=None):
+def bcdfs(G, s, t, k, trace=None, unstacked=None, kick_start_fix=False):
     """the paths of BC-DFS; trace: a list that receives one line per step (the stack, the barriers, the step); unstacked: a list that receives
-    (u, stack when u was unstacked fruitless before in the same interval, stack now) whenever a node is unstacked fruitless twice in one interval"""
+    (u, stack when u was unstacked fruitless before in the same interval, stack now) whenever a node is unstacked fruitless twice in one interval;
+    kick_start_fix: bar[u] := k + 1 just before the UpdateBarrier(u, F) of a fruitful return, the fix of Section 8.1 of our paper"""
     S = []
     bar = {v: 0 for v in G.nodes}
     before = {}  # u -> the stack when u was last unstacked fruitless in the current interval
@@ -74,6 +78,9 @@ def bcdfs(G, s, t, k, trace=None, unstacked=None):
             before[u] = S.copy()
         else:
             say(f"search({u}) fruitful")
+            if kick_start_fix:
+                say(f"search({u}) kick-start bar[{u}] := {k + 1} (was {bar[u]})")
+                bar[u] = k + 1  # F <= k, so the guard of UpdateBarrier holds at u
             UpdateBarrier(u, F)
         S.pop()
         say(f"search({u}) exit")
@@ -139,6 +146,23 @@ def main():
             missed += len(absent)
             bad += bool(absent)
         print(f"n={n}: {found:,} paths found, {missed:,} missed on {bad:,} digraphs")
+
+    print("\nwith the kick-start fix: BC-DFS finds every path, but the monotonicity claim still fails")
+    assert list(bcdfs(X, "A", "F", 5, kick_start_fix=True)) == list(bsdfs_trivial(X, "A", "F", 5))
+    assert list(bcdfs(Z, "s", "t", 5, kick_start_fix=True)) == list(bsdfs_trivial(Z, "s", "t", 5))
+    unstacked = []
+    assert list(bcdfs(Y, "E", "C", 6, unstacked=unstacked, kick_start_fix=True)) == list(bsdfs_trivial(Y, "E", "C", 6))
+    assert any(len(S2) > len(S1) for _, S1, S2 in unstacked), "the monotonicity claim holds here"
+    print("X, Z: every path; Y: " + "; ".join(f"node {u} unstacked fruitless with the stack {''.join(S1)}, then {''.join(S2)}" for u, S1, S2 in unstacked))
+    for n in range(2, 8):
+        found = 0
+        for G, s, t, k in random_instances(n, 10_000):
+            if s == t:
+                continue
+            got = list(bcdfs(G, s, t, k, kick_start_fix=True))
+            assert got == list(bsdfs_trivial(G, s, t, k)), f"a missed or misplaced path: {s=} {t=} {k=} edges={sorted(G.edges)}"
+            found += len(got)
+        print(f"n={n}: all {found:,} paths found")
 
 
 if __name__ == "__main__":

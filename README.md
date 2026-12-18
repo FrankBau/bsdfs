@@ -61,7 +61,7 @@ Each file runs as a script; an assertion stops it if a claim fails.
 | `python flashlight.py` | FLASHLIGHT against the trivial scheme | 4 s |
 | `python bsdfs_loose.py`, `python bsdfs_lazy.py` | the loose and the lazy scheme against the trivial scheme | 3 s each |
 | `python digraph.py` | BS-DFS and FLASHLIGHT on `Digraph` copies of the random digraphs | 5 s |
-| `python bcdfs.py` | BC-DFS: the execution traces of the graphs X and Y in the paper's appendix, the missed path on X (and on a graph Z), the monotonicity violation on Y, and on random digraphs no wrong path but missed ones | 3 s |
+| `python bcdfs.py` | BC-DFS: the execution traces of the graphs X and Y in the paper's appendix, the missed path on X (and on a graph Z), the monotonicity violation on Y, and on random digraphs no wrong path but missed ones; with the kick-start fix of Section 8.1 (`kick_start_fix=True`), every path, but still the monotonicity violation on Y | 6 s |
 | `python delay_counts.py` | in every interval: at most two entries and two visits of a node per depth, at most 2k scans of an edge (20,000 random digraphs, the initial BFS counted in the first interval); the gate traps, on which the entries of a node and the scans of an edge in one interval approach 2k | 1.5 min |
 | `python loose_breaker.py` | on the family G_k, the loose and the lazy scheme reach the lower bound of the appendix, Ω(k²(n+m)) successor scans between the two outputs, while the tight scheme stays within its bound | 1 s |
 | `python navigable_small_world_graph.py` | the Kleinberg generator: identical to NetworkX's with `offbyone=True`, and fitting the model's probabilities without it | 11 s |
