@@ -13,7 +13,8 @@ Run this file directly to reproduce the paper's claims on BC-DFS:
 
     python bcdfs.py
 
-- graph X (s = A, t = E, k = 4): BC-DFS misses the path A C D B E; its execution trace is the paper's appendix listing;
+- graph X (s = A, t = F, k = 5): BC-DFS misses the path A E B C D F; its execution trace is the paper's appendix listing. X is the instance
+  draw(6, 50340) of missing/, relabeled; the BC-DFS of the public C++ code misses this path too;
 - graph Y (s = E, t = C, k = 6): the trace of the appendix, in which node F is unstacked fruitless twice within one interval (between two
   outputs), the second time on a longer stack: the monotonicity claim of the delay analysis fails;
 - graph Z (s = s, t = t, k = 5): BC-DFS misses the path s d z b a t;
@@ -93,17 +94,16 @@ def traced(G, s, t, k):
 
 def main():
     import networkx as nx
-
     from bsdfs_trivial import bsdfs_trivial, random_instances
 
-    print("graph X, s = A, t = E, k = 4: the counterexample to completeness")
-    X = nx.parse_adjlist(["A B C", "B C D E", "C B D", "D B", "E"], create_using=nx.DiGraph)
-    paths, trace, _ = traced(X, "A", "E", 4)
+    print("graph X, s = A, t = F, k = 5: the counterexample to completeness")
+    X = nx.parse_adjlist(["A D E F", "B C", "C D", "D A C F", "E A B", "F D"], create_using=nx.DiGraph)
+    paths, trace, _ = traced(X, "A", "F", 5)
     print("\n".join(trace))
-    expected = list(bsdfs_trivial(X, "A", "E", 4))
-    assert paths == [["A", "B", "E"], ["A", "C", "B", "E"]]
+    expected = list(bsdfs_trivial(X, "A", "F", 5))
+    assert paths == [["A", "D", "F"], ["A", "F"]]
     missed = [p for p in expected if p not in paths]
-    assert missed == [["A", "C", "D", "B", "E"]]
+    assert missed == [["A", "E", "B", "C", "D", "F"]]
     print(f"BC-DFS misses {len(missed)} of {len(expected)} paths: {missed}\n")
 
     print("graph Y, s = E, t = C, k = 6: the counterexample to the monotonicity claim")
