@@ -9,7 +9,21 @@ A model without a CSV in DIR leaves its panel empty. A dashed segment leads into
 
 import csv
 
-from plot_networks import DASHED, FAST, INK, INK2, MARKERS, OTHER, SLOTS, axis_k, folder_arg, hose, sample, save, style  # first: it selects the backend and the sizes
+from plot_networks import (  # first: it selects the backend and the sizes
+    DASHED,
+    FAST,
+    INK,
+    INK2,
+    MARKERS,
+    OTHER,
+    SLOTS,
+    axis_k,
+    folder_arg,
+    hose,
+    sample,
+    save,
+    style,
+)
 
 # isort: split
 import matplotlib.pyplot as plt

@@ -21,7 +21,6 @@ from collections import Counter, defaultdict, deque
 from itertools import islice
 
 import networkx as nx
-
 from bsdfs import bsdfs
 
 
