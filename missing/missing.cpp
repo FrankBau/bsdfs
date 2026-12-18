@@ -250,7 +250,8 @@ int main() {
        << " s.\n";
     md << "- Versions: code " << code_version << ", JOIN submodule " << join_version << ".\n";
     md << "- Instances: n = " << N_MIN << ".." << N_MAX << ", " << grouped(RUNS) << " per n, seed " << SEED
-       << "; m uniform in 0..n(n-1), the edges in the order drawn; s != t uniform; k uniform in 2..n-1 (instances.h).\n";
+       << "; m uniform in 1..n(n-1), the edges in the order drawn; s != t uniform, k uniform in 2..n-1, and the pair drawn again while the "
+          "distance from s to t exceeds k (instances.h).\n";
     md << "- Reference: BS-DFS (bsdfs.h), equal to the depth-limited DFS on every instance.\n";
     md << "- Columns: instances with a missed path / missed paths.\n\n";
     md << "| n | instances | with paths | paths |";

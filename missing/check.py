@@ -43,20 +43,44 @@ class SplitMix64:
                 return x % r
 
 
+def distance(n, edges, s, t):
+    """the distance from s to t along the edges, or n if t cannot be reached"""
+    succ = [[] for _ in range(n)]
+    for u, v in edges:
+        succ[u].append(v)
+    dist = [-1] * n
+    dist[s] = 0
+    queue = [s]
+    for u in queue:  # the queue grows while it is read
+        for v in succ[u]:
+            if dist[v] < 0:
+                dist[v] = dist[u] + 1
+                queue.append(v)
+    return n if dist[t] < 0 else dist[t]
+
+
+def draw_pair(rng, n):
+    s = rng.below(n)
+    t = rng.below(n - 1)
+    return s, t + (t >= s)
+
+
 def draw(n, i):
     """instance i with n nodes, drawn as in instances.h: m, the edges in the order drawn, s, t, k"""
     rng = SplitMix64(SEED + 1_000_000 * n + i)
     pairs = [(u, v) for u in range(n) for v in range(n) if u != v]
-    m = rng.below(len(pairs) + 1)
+    m = 0
+    while m == 0:
+        m = rng.below(len(pairs) + 1)
     for j in range(m):
         r = j + rng.below(len(pairs) - j)
         pairs[j], pairs[r] = pairs[r], pairs[j]
-    s = rng.below(n)
-    t = rng.below(n - 1)
-    if t >= s:
-        t += 1
+    edges = pairs[:m]
+    s, t = draw_pair(rng, n)
     k = 2 + rng.below(n - 2)
-    return m, pairs[:m], s, t, k
+    while distance(n, edges, s, t) > k:
+        s, t = draw_pair(rng, n)
+    return m, edges, s, t, k
 
 
 def fnv(lists):

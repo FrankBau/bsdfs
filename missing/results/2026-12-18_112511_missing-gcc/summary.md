@@ -1,20 +1,20 @@
 # Paths missed by BC-DFS and JOIN
 
-- Run: `missing` (missing.cpp), built with GCC 16.2.0, started 2026-12-18 08:29:26, 3,629 s.
-- Versions: code bad45a5-dirty, JOIN submodule 5a6a868.
-- Instances: n = 5..10, 100,000 per n, seed 20261218; m uniform in 0..n(n-1), the edges in the order drawn; s != t uniform; k uniform in 2..n-1 (instances.h).
+- Run: `missing` (missing.cpp), built with GCC 16.2.0, started 2026-12-18 11:25:11, 3,533 s.
+- Versions: code 416a92c-dirty, JOIN submodule 5a6a868.
+- Instances: n = 5..10, 100,000 per n, seed 20261218; m uniform in 1..n(n-1), the edges in the order drawn; s != t uniform, k uniform in 2..n-1, and the pair drawn again while the distance from s to t exceeds k (instances.h).
 - Reference: BS-DFS (bsdfs.h), equal to the depth-limited DFS on every instance.
 - Columns: instances with a missed path / missed paths.
 
 | n | instances | with paths | paths | published BC-DFS | their BC-DFS | their JOIN |
 |---|---|---|---|---|---|---|
-| 5 | 100,000 | 68,433 | 290,427 | 546 / 546 | 0 / 0 | 0 / 0 |
-| 6 | 100,000 | 72,440 | 752,887 | 2,367 / 3,429 | 163 / 163 | 0 / 0 |
-| 7 | 100,000 | 75,296 | 2,486,846 | 6,410 / 17,278 | 1,063 / 1,461 | 0 / 0 |
-| 8 | 100,000 | 77,578 | 10,359,775 | 11,867 / 76,289 | 3,298 / 7,952 | 1 / 1 |
-| 9 | 100,000 | 79,443 | 54,205,448 | 18,218 / 362,951 | 7,119 / 38,601 | 70 / 121 |
-| 10 | 100,000 | 81,336 | 327,357,248 | 23,687 / 1,880,444 | 11,742 / 189,148 | 237 / 823 |
-| all | 600,000 | 454,526 | 395,452,631 | 63,095 / 2,340,937 | 23,385 / 237,325 | 308 / 945 |
+| 5 | 100,000 | 100,000 | 338,394 | 575 / 575 | 0 / 0 | 0 / 0 |
+| 6 | 100,000 | 100,000 | 809,083 | 2,475 / 3,573 | 169 / 169 | 0 / 0 |
+| 7 | 100,000 | 100,000 | 2,577,434 | 6,661 / 17,853 | 1,114 / 1,538 | 0 / 0 |
+| 8 | 100,000 | 100,000 | 10,564,564 | 12,262 / 78,411 | 3,414 / 8,239 | 1 / 1 |
+| 9 | 100,000 | 100,000 | 54,993,006 | 18,687 / 370,331 | 7,287 / 39,425 | 75 / 127 |
+| 10 | 100,000 | 100,000 | 331,069,942 | 24,234 / 1,899,268 | 11,973 / 191,084 | 244 / 831 |
+| all | 600,000 | 600,000 | 400,352,423 | 64,894 / 2,370,011 | 23,957 / 240,455 | 320 / 959 |
 
 Wrong paths (not simple s-t paths with at most k edges) and repeated ones: published BC-DFS 0 and 0; their BC-DFS 0 and 0; their JOIN 0 and 0.
 
@@ -49,20 +49,20 @@ Edges in order: 5 4, 4 0, 2 3, 4 3, 0 4, 1 2, 1 0, 3 4, 4 5, 0 5, 0 1.
 
 ### join
 
-draw(9, 28646): n = 9, m = 22, s = 5, t = 7, k = 8, 9 paths.
+draw(9, 13371): n = 9, m = 19, s = 1, t = 3, k = 8, 12 paths.
 
-Edges in order: 5 2, 1 0, 8 3, 1 4, 4 1, 7 2, 7 5, 6 5, 2 4, 5 4, 3 0, 0 6, 0 8, 2 0, 7 0, 4 8, 3 7, 2 7, 3 8, 6 4, 0 4, 6 1.
+Edges in order: 5 8, 3 8, 0 4, 6 7, 3 2, 0 8, 2 5, 8 0, 7 8, 8 4, 4 2, 2 8, 3 5, 1 8, 4 5, 2 3, 1 6, 6 0, 5 2.
 
-- their JOIN misses 1: (5 2 0 6 1 4 8 3 7)
+- their JOIN misses 1: (1 6 7 8 0 4 5 2 3)
 
 ### published+join
 
-draw(9, 24107): n = 9, m = 27, s = 0, t = 1, k = 8, 14 paths.
+draw(9, 4951): n = 9, m = 19, s = 5, t = 7, k = 8, 13 paths.
 
-Edges in order: 0 8, 6 8, 8 2, 0 6, 5 2, 4 8, 5 0, 1 8, 3 4, 1 0, 1 7, 5 1, 2 5, 6 2, 6 7, 4 0, 0 5, 2 7, 3 8, 8 6, 5 4, 7 8, 3 2, 5 8, 7 3, 8 3, 0 1.
+Edges in order: 2 1, 5 7, 1 6, 6 2, 0 3, 4 0, 2 0, 8 6, 3 0, 4 8, 3 7, 5 4, 8 4, 5 8, 2 3, 6 3, 8 7, 1 0, 3 6.
 
-- published BC-DFS misses 2: (0 6 7 8 3 2 5 1) (0 8 6 7 3 2 5 1)
-- their JOIN misses 1: (0 6 7 3 4 8 2 5 1)
+- published BC-DFS misses 1: (5 8 6 2 1 0 3 7)
+- their JOIN misses 1: (5 4 8 6 2 1 0 3 7)
 
 ### published+bcdfs+join
 

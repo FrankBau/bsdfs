@@ -7,7 +7,7 @@ the public C++ code of both algorithms unchanged.
 | --- | --- |
 | `JOIN/` | submodule: github.com/zhengminlai/JOIN at commit 5a6a868, named as the source code of JOIN in arXiv:2012.11128; it contains BC-DFS (`calculate_st_k_paths_baseline`) and JOIN (`calculate_st_k_paths_join`) |
 | `missing.cpp` | the driver: draws the instances, calls BC-DFS and JOIN as their `main.cpp` does, and compares their paths with those of BS-DFS |
-| `instances.h` | the instances, from an explicit generator (SplitMix64): n = 5..10, m uniform in 0..n(n-1), the edges in the order drawn, s ≠ t uniform, k uniform in 2..n-1 |
+| `instances.h` | the instances, from an explicit generator (SplitMix64): n = 5..10, m uniform in 1..n(n-1), the edges in the order drawn, s ≠ t uniform, k uniform in 2..n-1, and, as in the paper's other experiments, the pair drawn again while the distance from s to t exceeds k |
 | `bsdfs.h` | the reference: BS-DFS, ported from `../bsdfs.py`, and checked on every instance against a depth-limited DFS |
 | `bcdfs.h` | BC-DFS as published, ported from `../bcdfs.py` |
 | `check.py` | draws the instances of a run again in Python and checks that `../bsdfs.py` and `../bcdfs.py` output the same paths as the two ports |

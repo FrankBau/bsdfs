@@ -2,12 +2,14 @@
 // (check.py repeats them in Python).
 //
 // Instance i with n nodes: SplitMix64 seeded with SEED + 1000000 n + i draws, in this order,
-//   m      uniform in 0 .. n(n-1),
+//   m      uniform in 1 .. n(n-1): drawn from 0 .. n(n-1) again while it is 0, as no pair qualifies without an arc,
 //   edges  the first m pairs of a Fisher-Yates shuffle of the n(n-1) ordered pairs (u, v), u != v, listed by u, then v;
 //          kept in the order drawn, which is the order of the successor and predecessor lists,
 //   s      uniform in 0 .. n-1,
 //   t      uniform in 0 .. n-1 without s,
-//   k      uniform in 2 .. n-1.
+//   k      uniform in 2 .. n-1,
+// and then, as in the other experiments of the paper, the pair s, t again (k stays) while the distance from s to t exceeds k, so that
+// every instance has a path. An arc (u, v) qualifies as a pair, as k >= 2, so this ends.
 #pragma once
 #include <cstddef>
 #include <cstdint>
@@ -47,6 +49,28 @@ struct Instance {
     std::vector<std::pair<int, int>> edges;  // in the order drawn
 };
 
+// the distance from s to t along the edges, or n if t cannot be reached
+inline int distance(int n, const std::vector<std::pair<int, int>>& edges, int s, int t) {
+    std::vector<std::vector<int>> succ(n);
+    for (const auto& [u, v] : edges) succ[u].push_back(v);
+    std::vector<int> dist(n, -1);
+    std::vector<int> queue{s};
+    dist[s] = 0;
+    for (std::size_t head = 0; head < queue.size(); head++)
+        for (int v : succ[queue[head]])
+            if (dist[v] < 0) {
+                dist[v] = dist[queue[head]] + 1;
+                queue.push_back(v);
+            }
+    return dist[t] < 0 ? n : dist[t];
+}
+
+inline void draw_pair(SplitMix64& rng, Instance& I) {
+    I.s = static_cast<int>(rng.below(I.n));
+    I.t = static_cast<int>(rng.below(I.n - 1));
+    if (I.t >= I.s) I.t++;
+}
+
 inline Instance draw(int n, std::uint64_t i) {
     SplitMix64 rng(SEED + 1000000ULL * static_cast<std::uint64_t>(n) + i);
     std::vector<std::pair<int, int>> pairs;
@@ -56,14 +80,15 @@ inline Instance draw(int n, std::uint64_t i) {
     const std::uint64_t P = pairs.size();
     Instance I;
     I.n = n;
-    I.m = static_cast<int>(rng.below(P + 1));
+    do {
+        I.m = static_cast<int>(rng.below(P + 1));
+    } while (I.m == 0);
     for (std::uint64_t j = 0; j < static_cast<std::uint64_t>(I.m); j++)
         std::swap(pairs[static_cast<std::size_t>(j)], pairs[static_cast<std::size_t>(j + rng.below(P - j))]);
     I.edges.assign(pairs.begin(), pairs.begin() + I.m);
-    I.s = static_cast<int>(rng.below(n));
-    I.t = static_cast<int>(rng.below(n - 1));
-    if (I.t >= I.s) I.t++;
+    draw_pair(rng, I);
     I.k = 2 + static_cast<int>(rng.below(n - 2));
+    while (distance(n, I.edges, I.s, I.t) > I.k) draw_pair(rng, I);
     return I;
 }
 
