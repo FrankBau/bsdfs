@@ -14,6 +14,7 @@ falls like 1/k, and its scans stay below 2k m (every edge is scanned at most 2k 
 """
 
 import networkx as nx
+
 from bsdfs import bsdfs
 from bsdfs_lazy import bsdfs_lazy
 from bsdfs_loose import bsdfs_loose

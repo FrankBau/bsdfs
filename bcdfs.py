@@ -94,6 +94,7 @@ def traced(G, s, t, k):
 
 def main():
     import networkx as nx
+
     from bsdfs_trivial import bsdfs_trivial, random_instances
 
     print("graph X, s = A, t = F, k = 5: the counterexample to completeness")

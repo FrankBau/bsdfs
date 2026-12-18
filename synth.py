@@ -37,6 +37,7 @@ from pathlib import Path
 
 import networkx as nx
 import numpy as np
+
 from bsdfs import bsdfs
 from digraph import Digraph, csr
 from flashlight import flashlight
