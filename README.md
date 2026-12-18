@@ -47,7 +47,7 @@ The paper's runs used Python 3.14.5 on Windows 11 (Intel Core i7-14700K), Networ
 | `networks.py`, `synth.py` | the experiments on the real-world networks and on the random graphs |
 | `plot_networks.py`, `plot_synth.py` | the paper's two figures of the experiments |
 | `results/` | the runs of the paper: their records, a `summary.md` and the figure drawn from them each |
-| `missing/` | the paths that BC-DFS and JOIN miss, counted with their public C++ code (a submodule) on random digraphs, and graph X given to that code; see `missing/README.md` |
+| `missing/` | the paths that BC-DFS and JOIN miss, counted with their public C++ code (a submodule) on random digraphs; graph X and the diamond digraphs of Section 8.3 given to that code; see `missing/README.md` |
 | `docs/` | the project page, https://frankbau.github.io/bsdfs/ |
 
 ## Checking the claims
