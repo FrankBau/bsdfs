@@ -47,6 +47,7 @@ The paper's runs used Python 3.14.5 on Windows 11 (Intel Core i7-14700K), Networ
 | `networks.py`, `synth.py` | the experiments on the real-world networks and on the random graphs |
 | `plot_networks.py`, `plot_synth.py` | the paper's two figures of the experiments |
 | `results/` | the runs of the paper: their records, a `summary.md` and the figure drawn from them each |
+| `missing/` | the paths that BC-DFS and JOIN miss, counted with their public C++ code (a submodule) on random digraphs; see `missing/README.md` |
 | `docs/` | the project page, https://frankbau.github.io/bsdfs/ |
 
 ## Checking the claims
@@ -106,4 +107,5 @@ Gupta and Suzumura and the experiments of that version.
 
 ## License
 
-BSD 3-Clause, see `LICENSE`. The BC-DFS algorithm is due to Peng et al.; `bcdfs.py` is our translation of their pseudocode.
+BSD 3-Clause, see `LICENSE`. The BC-DFS algorithm is due to Peng et al.; `bcdfs.py` is our translation of their pseudocode. The submodule
+`missing/JOIN` is not part of this repository and not covered by this license.
