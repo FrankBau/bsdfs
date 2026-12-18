@@ -15,7 +15,7 @@ Run this file directly to reproduce the paper's claims on BC-DFS:
     python bcdfs.py
 
 - graph X (s = A, t = F, k = 5): BC-DFS misses the path A E B C D F; its execution trace is the paper's appendix listing. X is the instance
-  draw(6, 50340) of missing/, relabeled; the BC-DFS of the public C++ code misses this path too;
+  draw(6, 50340) of missing/, relabeled; the BC-DFS of the public C++ code misses this path too (missing/graph_x.cpp);
 - graph Y (s = E, t = C, k = 6): the trace of the appendix, in which node F is unstacked fruitless twice within one interval (between two
   outputs), the second time on a longer stack: the monotonicity claim of the delay analysis fails;
 - graph Z (s = s, t = t, k = 5): BC-DFS misses the path s d z b a t;
