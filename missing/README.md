@@ -8,7 +8,7 @@ the public C++ code of both algorithms unchanged.
 | `JOIN/` | submodule: github.com/zhengminlai/JOIN at commit 5a6a868, named as the source code of JOIN in arXiv:2012.11128; it contains BC-DFS (`calculate_st_k_paths_baseline`) and JOIN (`calculate_st_k_paths_join`) |
 | `missing.cpp` | the driver: draws the instances, calls BC-DFS and JOIN as their `main.cpp` does, and compares their paths with those of BS-DFS |
 | `graph_x.cpp` | graph X of the paper, built in, given to their BC-DFS and JOIN in the same way: their BC-DFS misses the path (A E B C D F) |
-| `diamonds.cpp` | the diamond digraphs D_d of the paper's Section 8.3, built in, given to their JOIN in the same way: for the only path, (s, t), JOIN computes 2^d + 1 halves |
+| `diamonds.cpp` | the diamond digraphs D_d, built in, given to their JOIN in the same way: for its only output, (s, t), JOIN computes 2^d + 1 halves |
 | `instances.h` | the instances, from an explicit generator (SplitMix64): n = 5..10, m uniform in 1..n(n-1), the edges in the order drawn, s ≠ t uniform, k uniform in 2..n-1, and, as in the paper's other experiments, the pair drawn again while the distance from s to t exceeds k |
 | `bsdfs.h` | the reference: BS-DFS, ported from `../bsdfs.py`, and checked on every instance against a depth-limited DFS |
 | `bcdfs.h` | BC-DFS as published, ported from `../bcdfs.py` |
@@ -48,7 +48,9 @@ GCC 16 and MSVC 19.50 builds, JOIN finds all three paths of X.
 
 `diamonds` gives their JOIN the diamond digraphs D_1 .. D_20 with k = 4d, and prints the halves that JOIN computes, as it reports them,
 and the times of JOIN and of BS-DFS (`bsdfs.h`). It exits with 1 unless JOIN outputs (s, t) alone after 2^d + 1 left and 2 right halves,
-and BS-DFS outputs (s, t) alone. On D_20, JOIN keeps 1,048,577 halves: about 3 s and 200 MB, against microseconds for BS-DFS.
+and BS-DFS outputs (s, t) alone. On D_20, JOIN keeps 1,048,577 halves: about 3 s and 200 MB, against microseconds for BS-DFS. So the
+running time of JOIN is not polynomial in the number of its outputs. This agrees with the bounds stated for JOIN, O(k m alpha) time and
+O(alpha) space: alpha counts the s-t paths of length at most k that may repeat vertices, and D_d has 2^d + 1 of them.
 
 JOIN's results depend on the C++ standard library: JOIN adds the arcs of its two virtual nodes while iterating over an `unordered_set`, whose
 order the standard leaves open, and the order of these arcs decides which paths it misses. So the counts of JOIN differ between MSVC and

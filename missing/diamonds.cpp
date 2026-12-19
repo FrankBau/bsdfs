@@ -1,9 +1,11 @@
-// diamonds.cpp -- the diamond digraphs of the paper (Section 8.3), given to the JOIN of their public C++ code (the submodule JOIN/, unchanged).
+// diamonds.cpp -- the diamond digraphs D_d, given to the JOIN of their public C++ code (the submodule JOIN/, unchanged).
 //
 // D_d consists of the arc (s, t), a chain of d diamonds from s to a node u (each diamond two parallel paths of length 2), and a path of
 // length 2d - 1 from u back to s; k = 4d. Walks of length 2d lead from s to u and from u to t, so their Algorithm 3 (calculate_middle_vertices)
 // makes u a middle vertex, and JOIN computes the 2^d halves from s to u, besides the half (s, t). But the only half from u to t passes
-// through s, and (s, t) is the only path. JOIN reports the numbers of its halves on cout ("PL computed", "PR computed"); this program reads
+// through s, and (s, t) is the only simple path, so the running time of JOIN is not polynomial in the number of its outputs. This agrees
+// with the bounds stated for JOIN, O(k m alpha) time and O(alpha) space: alpha counts the s-t walks of length at most k, 2^d + 1 on D_d.
+// JOIN reports the numbers of its halves on cout ("PL computed", "PR computed"); this program reads
 // them and checks, for d = 1 .. D_MAX, that JOIN outputs (s, t) alone after 2^d + 1 left halves and 2 right halves, and that BS-DFS
 // (bsdfs.h) outputs (s, t) alone too. It prints the times of both, and returns 1 if a check fails.
 
@@ -86,6 +88,6 @@ int main() {
                   << left << " left and " << right << " right halves, in " << join_seconds << " s; BS-DFS outputs " << bsdfs.paths.size() << " path, in "
                   << bsdfs_seconds << " s" << (fine ? "" : "  <- check failed") << std::endl;
     }
-    std::cout << (ok ? "as claimed, JOIN computes 2^d + 1 left halves for the only path (s, t)" : "a check failed") << std::endl;
+    std::cout << (ok ? "as claimed, JOIN computes 2^d + 1 left halves for its only output (s, t)" : "a check failed") << std::endl;
     return ok ? 0 : 1;
 }
