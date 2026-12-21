@@ -69,7 +69,7 @@ def bsdfs(G, s, t, k):
         return sd
 
     barrier[t] = 0
-    cascade(t)  # the optional initial reverse BFS: the stack is empty, a BFS from t to distance k - 1
+    cascade(t)  # the initial reverse BFS: the stack is empty, a BFS from t to distance k - 1
     yield from search(s)
 
 
