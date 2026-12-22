@@ -9,6 +9,7 @@ the public C++ code of both algorithms unchanged.
 | `missing.cpp` | the driver: draws the instances, calls BC-DFS and JOIN as their `main.cpp` does, and compares their paths with those of BS-DFS |
 | `graph_x.cpp` | graph X of the paper, built in, given to their BC-DFS and JOIN in the same way: their BC-DFS misses the path (A E B C D F) |
 | `diamonds.cpp` | the diamond digraphs D_d, built in, given to their JOIN in the same way: for its only output, (s, t), JOIN computes 2^d + 1 halves |
+| `fish.cpp` | the fish digraphs F_d, built in, given to their JOIN in the same way: for its only output, (s, u, t), JOIN computes 2^d + 1 halves on each side and joins 4^d pairs of them |
 | `instances.h` | the instances, from an explicit generator (SplitMix64): n = 5..10, m uniform in 1..n(n-1), the edges in the order drawn, s ≠ t uniform, k uniform in 2..n-1, and, as in the paper's other experiments, the pair drawn again while the distance from s to t exceeds k |
 | `bsdfs.h` | the reference: BS-DFS, ported from `../bsdfs.py`, and checked on every instance against a depth-limited DFS |
 | `bcdfs.h` | BC-DFS as published, ported from `../bcdfs.py` |
@@ -27,7 +28,7 @@ With MSVC, the compiler of their project files, in a Developer Command Prompt:
 
     cl /std:c++17 /O2 /EHsc /I JOIN\JOIN\src missing.cpp JOIN\JOIN\src\Graph.cpp JOIN\JOIN\src\GraphMap.cpp JOIN\JOIN\src\StPathEnum.cpp JOIN\JOIN\src\util.cpp
 
-`graph_x.cpp` and `diamonds.cpp` build the same way, with `graph_x` or `diamonds` in place of `missing`.
+`graph_x.cpp`, `diamonds.cpp` and `fish.cpp` build the same way, with `graph_x`, `diamonds` or `fish` in place of `missing`.
 
 ## Run
 
@@ -51,6 +52,13 @@ and the times of JOIN and of BS-DFS (`bsdfs.h`). It exits with 1 unless JOIN out
 and BS-DFS outputs (s, t) alone. On D_20, JOIN keeps 1,048,577 halves: about 3 s and 200 MB, against microseconds for BS-DFS. So the
 running time of JOIN is not polynomial in the number of its outputs. This agrees with the bounds stated for JOIN, O(k m alpha) time and
 O(alpha) space: alpha counts the s-t paths of length at most k that may repeat vertices, and D_d has 2^d + 1 of them.
+
+`fish` gives their JOIN the fish digraphs F_1 .. F_12: a ring of 2d diamonds through a node u, and the arcs (s, u) and (u, t), with
+k = 4d + 2. The only simple s-t path is (s, u, t), but walks around the ring make the node v opposite u a middle vertex. `fish` exits with 1
+unless the middle vertices of JOIN are u and v, JOIN outputs (s, u, t) alone after 2^d + 1 left and 2^d + 1 right halves, and BS-DFS outputs
+(s, u, t) alone. JOIN joins the 4^d pairs of halves at v, each of which passes through u twice: on F_12 about 20 s (GCC) or 25 s (MSVC),
+against microseconds for BS-DFS. F_d has 4^d + 1 s-t paths of length at most k that may repeat vertices, so this agrees with the stated
+bounds as well.
 
 JOIN's results depend on the C++ standard library: JOIN adds the arcs of its two virtual nodes while iterating over an `unordered_set`, whose
 order the standard leaves open, and the order of these arcs decides which paths it misses. So the counts of JOIN differ between MSVC and
