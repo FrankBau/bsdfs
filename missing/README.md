@@ -76,4 +76,5 @@ bounds as well.
 
 JOIN's results depend on the C++ standard library: JOIN adds the arcs of its two virtual nodes while iterating over an `unordered_set`, whose
 order the standard leaves open, and the order of these arcs decides which paths it misses. So the counts of JOIN differ between MSVC and
-GCC builds; the other counts are the same.
+GCC builds; the other counts are the same. JOIN also drops repeated paths itself: its join step appends a joined path only if it is not
+in a hash set of the paths joined before (`JOIN/JOIN/src/Path.h`), so `missing` and `gnp.py` find no repeated paths of JOIN by construction.

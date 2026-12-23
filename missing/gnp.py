@@ -17,7 +17,8 @@ On each instance run:
   named in its code; the script creates the folder if it is missing, and removes the files and the folders it created.
 
 The paths of each algorithm are compared with those of BS-DFS as sets: missed (output by BS-DFS, not by the algorithm), wrong (the other way
-round) and repeated (output more than once).
+round) and repeated (output more than once). Their JOIN drops repeated paths itself: its join step appends a joined path only
+if it is not in a hash set of the paths joined before (JOIN/JOIN/src/Path.h), so it has no repeated paths by construction.
 
 The graphs are taken by n in the order of SIZES, then by model and seed. Output: instances.csv, written graph by graph, one line per
 instance: model, n, seed, k, s, t, paths (of BS-DFS), for each algorithm (published = BC-DFS as published, bcdfs = their BC-DFS, join =
