@@ -1,7 +1,8 @@
 # Missing paths
 
 `missing.cpp` counts the simple s-t paths with at most k edges that BC-DFS and JOIN miss on random digraphs with 5 to 10 nodes, running
-the public C++ code of both algorithms unchanged.
+the public C++ code of both algorithms unchanged. `gnp.py` counts them on the directed G(n, p) instances of the experiment on random
+graphs (`../synth.py`).
 
 | File | Contents |
 | --- | --- |
@@ -14,6 +15,8 @@ the public C++ code of both algorithms unchanged.
 | `bsdfs.h` | the reference: BS-DFS, ported from `../bsdfs.py`, and checked on every instance against a depth-limited DFS |
 | `bcdfs.h` | BC-DFS as published, ported from `../bcdfs.py` |
 | `check.py` | draws the instances of a run again in Python and checks that `../bsdfs.py` and `../bcdfs.py` output the same paths as the two ports |
+| `gnp.py` | the missed paths on the directed G(n, p) instances of the run `../results/2026-12-12_130751_synth` of `../synth.py`: BS-DFS (`../bsdfs.py`) as the reference, BC-DFS as published (`../bcdfs.py`), and their BC-DFS and JOIN by `their_paths`; as a check of `their_paths`, also their `main.cpp` itself, built as `their_main` |
+| `their_paths.cpp` | for `gnp.py`: calls their BC-DFS and JOIN as their `main.cpp` calls JOIN, on every query of a file on one graph, and writes their paths |
 | `results/` | the runs |
 
 ## Build
@@ -28,14 +31,16 @@ With MSVC, the compiler of their project files, in a Developer Command Prompt:
 
     cl /std:c++17 /O2 /EHsc /I JOIN\JOIN\src missing.cpp JOIN\JOIN\src\Graph.cpp JOIN\JOIN\src\GraphMap.cpp JOIN\JOIN\src\StPathEnum.cpp JOIN\JOIN\src\util.cpp
 
-`graph_x.cpp`, `diamonds.cpp` and `fish.cpp` build the same way, with `graph_x`, `diamonds` or `fish` in place of `missing`.
+`graph_x.cpp`, `diamonds.cpp`, `fish.cpp` and `their_paths.cpp` build the same way, with `graph_x`, `diamonds`, `fish` or `their_paths` in
+place of `missing`; their `main.cpp` builds as `their_main`, with `-o their_main JOIN/JOIN/src/main.cpp` in place of `-o missing missing.cpp`.
 
 ## Run
 
-In this folder, without options; the settings are constants in `missing.cpp`:
+In this folder, without options; the settings are constants in `missing.cpp` and `gnp.py`:
 
     ./missing
     python check.py results/<date>_<time>_missing-<compiler>
+    python gnp.py
 
 `missing` takes about an hour, and writes `results/<date>_<time>_missing-<compiler>/`:
 
@@ -43,6 +48,15 @@ In this folder, without options; the settings are constants in `missing.cpp`:
 - `instances.csv`: one row per instance on which an algorithm misses a path, or outputs a wrong or a repeated one;
 - `sample.csv`: the first 1,000 instances per n, for `check.py`;
 - `examples/`: the smallest instances as edge files, which their `main.cpp` reads.
+
+`gnp.py` needs `their_paths` and `their_main` in this folder. It takes about 3 minutes for n = 1,000, and writes
+`results/<date>_<time>_gnp-<compiler>/`:
+
+- `summary.md`: the settings, and per model, n and k the instances on which each algorithm misses paths, and the paths it misses;
+- `instances.csv`: one row per instance, with the paths each algorithm misses, outputs wrongly, or outputs more than once.
+
+Their `main.cpp` reads its queries from a file in `D:\Work\PathEnumeration\queries\`, a folder named in its code (elsewhere than on
+Windows, the start of a file name). `gnp.py` creates the folder if it is missing, and removes the files and the folders it created.
 
 `graph_x` prints the paths of graph X that their BC-DFS and JOIN output, and exits with 1 if their BC-DFS does not miss (A E B C D F). In our
 GCC 16 and MSVC 19.50 builds, JOIN finds all three paths of X.
