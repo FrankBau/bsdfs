@@ -49,7 +49,7 @@ In this folder, without options; the settings are constants in `missing.cpp` and
 - `sample.csv`: the first 1,000 instances per n, for `check.py`;
 - `examples/`: the smallest instances as edge files, which their `main.cpp` reads.
 
-`gnp.py` needs `their_paths` and `their_main` in this folder. It takes about 3 minutes for n = 1,000, and writes
+`gnp.py` needs `their_paths` and `their_main` in this folder. It takes about 45 minutes, and writes
 `results/<date>_<time>_gnp-<compiler>/`:
 
 - `summary.md`: the settings, and per model, n and k the instances on which each algorithm misses paths, and the paths it misses;
