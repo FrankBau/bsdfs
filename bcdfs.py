@@ -8,7 +8,7 @@
 
 yields simple s-t paths of length at most k in the NetworkX DiGraph G, with the original control flow. It is sound, but not complete: it can
 miss paths (Section 8 of our paper). With kick_start_fix=True, a fruitful return first sets bar[u] := k + 1, so that its UpdateBarrier passes
-the guard at u: the fix of Section 8.1, which makes BC-DFS complete.
+the guard at u: the kick-start fix, which makes BC-DFS complete.
 
 Run this file directly to reproduce the paper's claims on BC-DFS:
 
@@ -28,7 +28,7 @@ Run this file directly to reproduce the paper's claims on BC-DFS:
 def bcdfs(G, s, t, k, trace=None, unstacked=None, kick_start_fix=False):
     """the paths of BC-DFS; trace: a list that receives one line per step (the stack, the barriers, the step); unstacked: a list that receives
     (u, stack when u was unstacked fruitless before in the same interval, stack now) whenever a node is unstacked fruitless twice in one interval;
-    kick_start_fix: bar[u] := k + 1 just before the UpdateBarrier(u, F) of a fruitful return, the fix of Section 8.1 of our paper"""
+    kick_start_fix: bar[u] := k + 1 just before the UpdateBarrier(u, F) of a fruitful return, which makes BC-DFS complete"""
     S = []
     bar = {v: 0 for v in G.nodes}
     before = {}  # u -> the stack when u was last unstacked fruitless in the current interval
