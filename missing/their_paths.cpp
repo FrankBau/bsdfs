@@ -9,7 +9,7 @@
 //   join <count> <paths>    likewise for their JOIN
 //
 // The graph is read once, for all queries: each calculation copies it (StPathEnum.cpp), so a query cannot change it for the next one.
-// It extends the one-query test_driver.cpp of our first runs, so that gnp.py reads a large graph once and not once per query.
+// It extends the one-query test_driver.cpp of our first runs, so that missing_paths.py reads a large graph once and not once per query.
 //
 //   their_paths EDGEFILE QUERYFILE OUTFILE   EDGEFILE: one arc "u v" per line, blank separated, as their main.cpp reads it
 //   their_paths --compiler                   prints the compiler, as a tag and a name: their JOIN depends on the standard library (README.md)
