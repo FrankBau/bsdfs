@@ -31,7 +31,7 @@ import numpy as np
 
 Network = namedtuple("Network", "code name file n m")
 
-NETWORKS = {net.code: net for net in [  # code (as in the paper), name, file below $DATAPATH/networks, the expected n and m (Table 1)
+NETWORKS = {net.code: net for net in [  # code (as in the paper), name, file below $DATAPATH/networks, the expected n and m (Table 2)
     Network("CS", "citeseer", "citeseer/out.citeseer", 384054, 1744590),
     Network("PC", "patentcite", "patentcite/out.patentcite", 3774768, 16518947),
     Network("R0", "roadNet-CA", "roadNet-CA.txt", 1965206, 5533214),

@@ -73,7 +73,7 @@ Each file runs as a script; an assertion stops it if a claim fails.
        python download_networks.py
 
    This puts the KONECT networks at `$DATAPATH/networks/<name>/out.<name>` and the SNAP networks at `$DATAPATH/networks/<name>.txt.gz`. The
-   first load of a network writes a cache to `$DATAPATH/csr/<name>.npz`. `digraph.py` lists the files and checks n and m against Table 1.
+   first load of a network writes a cache to `$DATAPATH/csr/<name>.npz`. `digraph.py` lists the files and checks n and m against Table 2.
 
 2. **Runs.** Both experiments run without options; their settings are constants at the top of each script:
 
