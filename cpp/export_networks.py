@@ -3,7 +3,7 @@
     python export_networks.py DIR        writes DIR/plan.txt and the networks, about 230 MB, in a few seconds
 
 Needs the networks in $DATAPATH (see ../digraph.py). plan.txt lists the networks (compressed sparse rows, see bench.cpp) and, per network, its
-pairs in RUN: name, network, k, s, t, the number of paths, and the Python times of BS-DFS and FLASHLIGHT in seconds.
+pairs in RUN: name, network, k, s, t, the number of paths, and the Python times of BS-DFS and T-DFS in seconds.
 """
 
 import csv

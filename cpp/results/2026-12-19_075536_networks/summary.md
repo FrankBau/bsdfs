@@ -11,11 +11,11 @@ measurement, 8 networks in parallel. The C++ times are the minimum of up to 3 pa
 
 On all 320 pairs both ports output the same paths in the same order, and as many as the Python run.
 
-C++ is 41 times (BS-DFS) and 35 times (FLASHLIGHT) as fast as Python. The speed-up of BS-DFS over FLASHLIGHT is greater in C++ on each of the five
+C++ is 41 times (BS-DFS) and 35 times (T-DFS) as fast as Python. The speed-up of BS-DFS over T-DFS is greater in C++ on each of the five
 networks, 2.6 instead of 2.2 over all pairs; on CY, BS-DFS is slower in both languages. On R0 the median run of BS-DFS takes about a microsecond in
 C++, too short for exact times.
 
-| instances of | number | C++ over Python: BS-DFS | C++ over Python: FLASHLIGHT | speed-up in Python | speed-up in C++ |
+| instances of | number | C++ over Python: BS-DFS | C++ over Python: T-DFS | speed-up in Python | speed-up in C++ |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | CS | 65 | 30.6 | 29.0 | 4.91 | 5.18 |
 | CD | 65 | 32.2 | 29.6 | 4.12 | 4.48 |

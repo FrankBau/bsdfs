@@ -4,7 +4,7 @@
 
 Each graph is drawn again from its seed as synth.py draws it, the nodes numbered 0, 1, ... in the graph's node order. plan.txt lists the graphs
 (compressed sparse rows, see bench.cpp) and, per graph, its instances in RUN: name, model, k, s, t, the number of paths, and the Python times
-of BS-DFS and FLASHLIGHT in seconds.
+of BS-DFS and T-DFS in seconds.
 """
 
 import csv
@@ -54,7 +54,7 @@ def main():
                 count = 0
                 for name, by in runs.items():
                     if name.startswith(f"{prefix}{size}/k=") and name.endswith(f"/seed={seed}"):
-                        b, f = by["bsdfs"], by.get("flashlight") or by["simple_search"]
+                        b, f = by["bsdfs"], by.get("tdfs") or by["simple_search"]
                         assert int(b["m"]) == len(succ), f"{name}: {len(succ)} edges, {b['m']} in the run"
                         plan.write(f"inst {name} {model} {b['k']} {b['s']} {b['t']} {b['outputs']} {b['time']} {f['time']}\n")
                         count += 1

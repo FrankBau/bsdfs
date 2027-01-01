@@ -1,5 +1,5 @@
-"""Python against C++ on the instances of a run of bench.cpp: how many times C++ is as fast, per algorithm, and the speed-up of BS-DFS over FLASHLIGHT
-(the time of FLASHLIGHT over that of BS-DFS) in both languages; all geometric means over the instances.
+"""Python against C++ on the instances of a run of bench.cpp: how many times C++ is as fast, per algorithm, and the speed-up of BS-DFS over T-DFS
+(the time of T-DFS over that of BS-DFS) in both languages; all geometric means over the instances.
 
     python compare.py DIR        DIR: a folder in results/
 """
@@ -31,10 +31,10 @@ def main():
         if size(r):
             groups.setdefault(f"{r['model']}, {size(r)}", []).append(r)
     groups["all"] = rows
-    print("| instances of | number | C++ over Python: BS-DFS | C++ over Python: FLASHLIGHT | speed-up in Python | speed-up in C++ |")
+    print("| instances of | number | C++ over Python: BS-DFS | C++ over Python: T-DFS | speed-up in Python | speed-up in C++ |")
     print("| --- | ---: | ---: | ---: | ---: | ---: |")
     for name, group in groups.items():
-        print(f"| {name} | {len(group)} | {mean(group, 'py_bsdfs', 'cpp_bsdfs'):.1f} | {mean(group, 'py_flashlight', 'cpp_flashlight'):.1f} | {mean(group, 'py_flashlight', 'py_bsdfs'):.2f} | {mean(group, 'cpp_flashlight', 'cpp_bsdfs'):.2f} |")
+        print(f"| {name} | {len(group)} | {mean(group, 'py_bsdfs', 'cpp_bsdfs'):.1f} | {mean(group, 'py_tdfs', 'cpp_tdfs'):.1f} | {mean(group, 'py_tdfs', 'py_bsdfs'):.2f} | {mean(group, 'cpp_tdfs', 'cpp_bsdfs'):.2f} |")
 
 
 if __name__ == "__main__":

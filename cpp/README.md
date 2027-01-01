@@ -1,8 +1,8 @@
 # Both algorithms in C++
 
-The paper's experiments run BS-DFS and FLASHLIGHT in Python. Here both are ported to C++ and timed on a sample of the same instances, to see
+The paper's experiments run BS-DFS and T-DFS in Python. Here both are ported to C++ and timed on a sample of the same instances, to see
 whether their comparison depends on the language. This check is not part of the paper. C++ is 33 to 41 times as fast, and the speed-up of BS-DFS
-over FLASHLIGHT stays in the same range (geometric means):
+over T-DFS stays in the same range (geometric means):
 
 | | instances | speed-up in Python | speed-up in C++ |
 | --- | ---: | ---: | ---: |
@@ -11,7 +11,7 @@ over FLASHLIGHT stays in the same range (geometric means):
 
 | File | Contents |
 | --- | --- |
-| `bench.cpp` | the ports of `../bsdfs.py` and `../flashlight.py`, and the timing |
+| `bench.cpp` | the ports of `../bsdfs.py` and `../tdfs.py`, and the timing |
 | `export_synth.py`, `export_networks.py` | write the sampled instances of `../synth.py` and `../networks.py` for `bench.cpp`, with the Python times of the runs in `../results/` |
 | `compare.py` | the comparison by model or network, from the times of a run |
 | `results/` | the two runs: their times (`cpp.csv`) and a `summary.md` each |

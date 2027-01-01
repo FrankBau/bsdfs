@@ -1,4 +1,4 @@
-instance,model,k,s,t,py_outputs,py_bsdfs,py_flashlight,outputs,cpp_bsdfs,cpp_flashlight,passes
+instance,model,k,s,t,py_outputs,py_bsdfs,py_tdfs,outputs,cpp_bsdfs,cpp_tdfs,passes
 CS/k=3/s=376708/t=61303,CS,3,376708,61303,2,7.46e-05,3.78e-05,2,7e-07,4e-07,3
 CS/k=3/s=265051/t=56893,CS,3,265051,56893,1,0.0001284,7.35e-05,1,2.1e-06,1.4e-06,3
 CS/k=3/s=120414/t=14762,CS,3,120414,14762,2,7.34e-05,3.48e-05,2,8e-07,7e-07,3

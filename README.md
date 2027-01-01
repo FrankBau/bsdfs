@@ -36,7 +36,7 @@ The paper's runs used Python 3.14.5 on Windows 11 (Intel Core i7-14700K), Networ
 | `bsdfs.py` | BS-DFS, the tight scheme, with the initial reverse BFS from `t` and the cut of the cascades |
 | `bsdfs_loose.py`, `bsdfs_lazy.py` | the loose and the lazy scheme |
 | `bsdfs_trivial.py` | the trivial scheme, a depth-limited DFS: the reference of all self-checks, itself checked against NetworkX |
-| `flashlight.py` | FLASHLIGHT, our name for Algorithm 1 of Rizzi, Sacomoto and Sagot (IWOCA 2014), for unweighted digraphs: the algorithm of the comparison |
+| `tdfs.py` | T-DFS, Peng et al.'s name for Algorithm 1 of Rizzi, Sacomoto and Sagot (IWOCA 2014), for unweighted digraphs: the algorithm of the comparison |
 | `bcdfs.py` | BC-DFS of Peng et al. (VLDB Journal 2021), translated from their pseudocode, and its counterexamples |
 | `delay_counts.py` | the counts of the delay analysis in every interval; the gate traps |
 | `loose_breaker.py` | the graph family on which the loose and the lazy scheme lose the O(k(n+m)) delay |
@@ -48,7 +48,7 @@ The paper's runs used Python 3.14.5 on Windows 11 (Intel Core i7-14700K), Networ
 | `plot_networks.py`, `plot_synth.py` | the paper's two figures of the experiments |
 | `results/` | the runs of the paper: their records, a `summary.md` and the figure drawn from them each |
 | `missing/` | the paths that BC-DFS and JOIN miss, counted with their public C++ code (a submodule) on random digraphs; graph X of the paper and the diamond digraphs given to that code; see `missing/README.md` |
-| `cpp/` | BS-DFS and FLASHLIGHT in C++, timed on a sample of the instances of both experiments: the speed-up stays in the same range as in Python; see `cpp/README.md` |
+| `cpp/` | BS-DFS and T-DFS in C++, timed on a sample of the instances of both experiments: the speed-up stays in the same range as in Python; see `cpp/README.md` |
 | `docs/` | the project page, https://frankbau.github.io/bsdfs/ |
 
 ## Checking the claims
@@ -59,9 +59,9 @@ Each file runs as a script; an assertion stops it if a claim fails.
 | --- | --- | --- |
 | `python bsdfs_trivial.py` | the trivial scheme against NetworkX on 60,000 random digraphs (n = 2..7) | 5 s |
 | `python bsdfs.py` | BS-DFS against the trivial scheme on the same digraphs: the same outputs in the same order | 3 s |
-| `python flashlight.py` | FLASHLIGHT against the trivial scheme | 4 s |
+| `python tdfs.py` | T-DFS against the trivial scheme | 4 s |
 | `python bsdfs_loose.py`, `python bsdfs_lazy.py` | the loose and the lazy scheme against the trivial scheme | 3 s each |
-| `python digraph.py` | BS-DFS and FLASHLIGHT on `Digraph` copies of the random digraphs | 5 s |
+| `python digraph.py` | BS-DFS and T-DFS on `Digraph` copies of the random digraphs | 5 s |
 | `python bcdfs.py` | BC-DFS: the execution traces of the graphs X and Y in the paper's appendix, the missed path on X (and on a graph Z), the monotonicity violation on Y, and on random digraphs no wrong path but missed ones; with the kick-start fix (`kick_start_fix=True`: bar[u] := k + 1 before the update of a fruitful return), every path, but still the monotonicity violation on Y | 6 s |
 | `python delay_counts.py` | in every interval: at most two entries and two visits of a node per depth, at most 2k scans of an edge (20,000 random digraphs, the initial BFS counted in the first interval); the gate traps, on which the entries of a node and the scans of an edge in one interval approach 2k | 1.5 min |
 | `python loose_breaker.py` | on the family G_k, the loose and the lazy scheme reach the lower bound of the appendix, Ω(k²(n+m)) successor scans between the two outputs, while the tight scheme stays within its bound | 1 s |
@@ -93,8 +93,8 @@ Each file runs as a script; an assertion stops it if a claim fails.
 
    Each draws the figure of one run into that run's folder; a model missing from a run of `synth.py` leaves its panel empty.
 
-Both runs in `results/` were made with the present code. When the run of `synth.py` was made, `flashlight.py` was still called
-`simple_search.py`: FLASHLIGHT's records there carry that name in the column `algo`, which `plot_synth.py` reads as well.
+Both runs in `results/` were made with the present code, except for a name: when the run of `synth.py` was made, `tdfs.py` was still called
+`simple_search.py`. T-DFS's records there carry that name in the column `algo`, which `plot_synth.py` reads as well.
 
 ## Earlier versions
 

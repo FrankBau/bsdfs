@@ -151,7 +151,7 @@ def load(key):
 if __name__ == "__main__":
     import bsdfs_trivial
     from bsdfs import bsdfs
-    from flashlight import flashlight
+    from tdfs import tdfs
 
     RUNS = 10_000
 
@@ -160,8 +160,8 @@ if __name__ == "__main__":
         for G, s, t, k in bsdfs_trivial.random_instances(n, RUNS):
             D = Digraph.from_edges(G.edges, dim=n)
             expected = list(map(list, bsdfs_trivial.bsdfs_trivial(D, s, t, k)))
-            for name, got in [("bsdfs", bsdfs(D, s, t, k)), ("flashlight", flashlight(D, s, t, k))]:
+            for name, got in [("bsdfs", bsdfs(D, s, t, k)), ("tdfs", tdfs(D, s, t, k))]:
                 got = list(map(list, got))
                 assert got == expected, f"{name} {s=} {t=} {k=} edges={sorted(G.edges)}\n  got      {got}\n  expected {expected}"
             outputs += len(expected)
-        print(f"n={n}  {RUNS:,} random digraphs as Digraph ok: bsdfs and flashlight agree with bsdfs_trivial on {outputs:,} outputs.")
+        print(f"n={n}  {RUNS:,} random digraphs as Digraph ok: bsdfs and tdfs agree with bsdfs_trivial on {outputs:,} outputs.")

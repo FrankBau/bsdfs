@@ -17,7 +17,7 @@ The cut: a cascade stops at the first q with barrier[q] + 1 >= k. While a cascad
 fruitful return writes sd <= k, a fruitless one k + 1 - h <= k (h >= 1), and a cascade only lowers; only the fruitless return of s writes k + 1,
 as the last write of the run. So from such a q a cascade would lower no node, and neither from any later q: a cascade is a BFS, a node enters the
 queue at most once and with the barrier of the node that enqueued it plus 1, so the barriers along the queue ascend (as in the reverse BFS of
-flashlight.py, which stops at its budget the same way). The cut changes no barrier, no call and no output; it skips only dequeues and pre(q)
+tdfs.py, which stops at its budget the same way). The cut changes no barrier, no call and no output; it skips only dequeues and pre(q)
 scans that write nothing.
 
 Run this file directly for a self-check against bsdfs_trivial.py (a depth-limited DFS) on random digraphs:

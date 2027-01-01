@@ -1,4 +1,4 @@
-// BS-DFS and FLASHLIGHT in C++, ported from ../bsdfs.py and ../flashlight.py, each stopped after CAP paths, timed on the instances of a plan.txt
+// BS-DFS and T-DFS in C++, ported from ../bsdfs.py and ../tdfs.py, each stopped after CAP paths, timed on the instances of a plan.txt
 // written by export_synth.py or export_networks.py. Every output builds the path (stack + t) in a buffer and folds it into an order-sensitive
 // hash, as the Python runs build a list per output. Both must give the same count and hash, and the count of the Python run.
 //
@@ -11,7 +11,7 @@
 //
 // Work arrays are allocated once per graph, so a run costs O(its own work), as in Python (defaultdict barriers, set-based reach):
 // BS-DFS keeps unset barriers at BIG and reads min(barrier, k), which is the Python default k (the only write above k is the last one of
-// the run, at s); the touched barriers are reset at the end of the run, inside the clock. FLASHLIGHT marks reached nodes with a generation
+// the run, at s); the touched barriers are reset at the end of the run, inside the clock. T-DFS marks reached nodes with a generation
 // stamp per reach.
 #include <algorithm>
 #include <chrono>
@@ -144,7 +144,7 @@ struct Bsdfs {
     }
 };
 
-struct Flashlight {
+struct Tdfs {
     const Graph& G;
     std::vector<uint32_t> stamp;
     uint32_t gen = 0;
@@ -155,7 +155,7 @@ struct Flashlight {
     bool stop = false;
     Sink* out = nullptr;
 
-    explicit Flashlight(const Graph& G) : G(G), stamp(G.n, 0), blocked(G.n, 0) {}
+    explicit Tdfs(const Graph& G) : G(G), stamp(G.n, 0), blocked(G.n, 0) {}
 
     void reach(int v, int budget) {  // appends the successors of v that a reverse BFS from t, avoiding the path, reaches within budget
         if (++gen == 0) {
@@ -219,11 +219,11 @@ int main(int argc, char** argv) {
     }
     std::ifstream plan(argv[1]);
     std::ofstream csv(argv[2]);
-    csv << "instance,model,k,s,t,py_outputs,py_bsdfs,py_flashlight,outputs,cpp_bsdfs,cpp_flashlight,passes\n";
+    csv << "instance,model,k,s,t,py_outputs,py_bsdfs,py_tdfs,outputs,cpp_bsdfs,cpp_tdfs,passes\n";
     std::string line;
     Graph G;
     Bsdfs* I = nullptr;
-    Flashlight* S = nullptr;
+    Tdfs* S = nullptr;
     int bad = 0;
     while (std::getline(plan, line)) {
         std::istringstream in(line);
@@ -236,7 +236,7 @@ int main(int argc, char** argv) {
             delete S;
             G = load(file);
             I = new Bsdfs(G);
-            S = new Flashlight(G);
+            S = new Tdfs(G);
             std::cout << file << ": n=" << G.n << " m=" << G.sa.size() << std::endl;
             continue;
         }
@@ -248,7 +248,7 @@ int main(int argc, char** argv) {
         Sink si, ss;
         double ti = timed(*I, s, t, k, si), ts = timed(*S, s, t, k, ss);
         if (si.outputs != ss.outputs || si.hash != ss.hash || si.outputs != pyOut) {
-            std::cout << "MISMATCH " << name << ": bsdfs " << si.outputs << " flashlight " << ss.outputs << " python " << pyOut << "\n";
+            std::cout << "MISMATCH " << name << ": bsdfs " << si.outputs << " tdfs " << ss.outputs << " python " << pyOut << "\n";
             bad++;
         }
         double spent = ti + ts;

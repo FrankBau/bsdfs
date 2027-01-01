@@ -12,10 +12,10 @@ passes.
 
 On all 234 instances both ports output the same paths in the same order, and as many as the Python run.
 
-C++ is 33 times (BS-DFS) and 40 times (FLASHLIGHT) as fast as Python. The speed-up of BS-DFS over FLASHLIGHT is smaller in C++ on every model,
+C++ is 33 times (BS-DFS) and 40 times (T-DFS) as fast as Python. The speed-up of BS-DFS over T-DFS is smaller in C++ on every model,
 4.2 instead of 5.1 over all instances, and it is above 1 in every row of the table.
 
-| instances of | number | C++ over Python: BS-DFS | C++ over Python: FLASHLIGHT | speed-up in Python | speed-up in C++ |
+| instances of | number | C++ over Python: BS-DFS | C++ over Python: T-DFS | speed-up in Python | speed-up in C++ |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | gnp_d4 | 39 | 33.7 | 41.8 | 5.37 | 4.33 |
 | gnp_d10 | 39 | 30.9 | 37.9 | 10.10 | 8.25 |
