@@ -1,0 +1,6 @@
+Ten wiki_talk_en: n=2,863,439 m=8,925,670, loaded in 2.3 s; cpu 0
+k= 3: 250 of 250 pairs (8,568 drawn; dist 2:3 3:247), 1,173 paths, 0 capped, 0 mismatches, speed-up S/I geo 0.31 (at the caps 1e2/1e3/1e4: 0.31/0.31/0.31) in 2 s
+k= 4: 250 of 250 pairs (2,412 drawn; dist 3:65 4:185), 83,878 paths, 0 capped, 0 mismatches, speed-up S/I geo 0.51 (at the caps 1e2/1e3/1e4: 0.57/0.52/0.51) in 82 s
+k= 5: 250 of 250 pairs (2,158 drawn; dist 3:58 4:159 5:33), 6,936,214 paths, 34 capped, 0 mismatches, speed-up S/I geo 0.34 (at the caps 1e2/1e3/1e4: 0.74/0.44/0.34) in 8,159 s
+k= 6: 124 of 250 pairs (2,140 drawn; dist 3:58 4:158 5:32 6:2), 11,544,456 paths, 110 capped, 0 mismatches, speed-up S/I geo 0.30 (at the caps 1e2/1e3/1e4: 1.16/0.59/0.32) in 14,623 s
+k=6: time budget used up after 124 of 250 pairs; the larger k are skipped

@@ -1,0 +1,5 @@
+Scd petster-carnivore: n=623,748 m=31,390,332, loaded in 3.8 s; cpu 0
+k= 3: 250 of 250 pairs (776 drawn; dist 2:35 3:215), 66,175 paths, 0 capped, 0 mismatches, speed-up S/I geo 0.41 (at the caps 1e2/1e3/1e4: 0.42/0.41/0.41) in 168 s
+k= 4: 250 of 250 pairs (450 drawn; dist 2:24 3:125 4:101), 5,689,681 paths, 38 capped, 0 mismatches, speed-up S/I geo 0.42 (at the caps 1e2/1e3/1e4: 0.74/0.53/0.43) in 8,223 s
+k= 5: 233 of 250 pairs (300 drawn; dist 2:20 3:82 4:67 5:81), 14,163,418 paths, 127 capped, 0 mismatches, speed-up S/I geo 0.64 (at the caps 1e2/1e3/1e4: 1.15/1.04/0.75) in 14,448 s
+k=5: time budget used up after 233 of 250 pairs; the larger k are skipped

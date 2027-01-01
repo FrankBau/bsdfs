@@ -1,0 +1,7 @@
+PL soc-pokec-relationships: n=1,632,803 m=30,622,564, loaded in 6.6 s; cpu 4
+k= 3: 250 of 250 pairs (17,740 drawn; dist 1:1 2:3 3:246), 681 paths, 0 capped, 0 mismatches, speed-up S/I geo 0.49 (at the caps 1e2/1e3/1e4: 0.49/0.49/0.49) in 0 s
+k= 4: 250 of 250 pairs (1,445 drawn; dist 3:26 4:224), 3,303 paths, 0 capped, 0 mismatches, speed-up S/I geo 0.87 (at the caps 1e2/1e3/1e4: 0.87/0.87/0.87) in 9 s
+k= 5: 250 of 250 pairs (512 drawn; dist 3:7 4:75 5:168), 77,504 paths, 0 capped, 0 mismatches, speed-up S/I geo 1.19 (at the caps 1e2/1e3/1e4: 1.05/1.15/1.19) in 150 s
+k= 6: 250 of 250 pairs (353 drawn; dist 3:6 4:49 5:106 6:89), 2,309,109 paths, 13 capped, 0 mismatches, speed-up S/I geo 1.83 (at the caps 1e2/1e3/1e4: 0.98/1.26/1.63) in 2,840 s
+k= 7: 217 of 250 pairs (332 drawn; dist 3:6 4:44 5:99 6:84 7:17), 9,211,053 paths, 71 capped, 0 mismatches, speed-up S/I geo 4.23 (at the caps 1e2/1e3/1e4: 1.09/1.45/2.66) in 14,499 s
+k=7: time budget used up after 217 of 250 pairs; the larger k are skipped

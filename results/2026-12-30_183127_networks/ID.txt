@@ -1,0 +1,8 @@
+ID dimacs10-in-2004: n=1,382,867 m=27,182,946, loaded in 2.7 s; cpu 10
+k= 3: 250 of 250 pairs (57,058 drawn; dist 2:118 3:132), 66,845 paths, 0 capped, 0 mismatches, speed-up S/I geo 0.39 (at the caps 1e2/1e3/1e4: 0.40/0.39/0.39) in 19 s
+k= 4: 250 of 250 pairs (11,303 drawn; dist 2:19 3:27 4:204), 1,244,177 paths, 9 capped, 0 mismatches, speed-up S/I geo 0.71 (at the caps 1e2/1e3/1e4: 0.74/0.72/0.71) in 855 s
+k= 5: 250 of 250 pairs (3,687 drawn; dist 2:6 3:7 4:61 5:176), 1,112,297 paths, 9 capped, 0 mismatches, speed-up S/I geo 1.17 (at the caps 1e2/1e3/1e4: 1.18/1.18/1.17) in 489 s
+k= 6: 250 of 250 pairs (1,480 drawn; dist 2:3 3:2 4:19 5:78 6:148), 1,967,620 paths, 15 capped, 0 mismatches, speed-up S/I geo 1.54 (at the caps 1e2/1e3/1e4: 1.35/1.49/1.53) in 1,627 s
+k= 7: 250 of 250 pairs (808 drawn; dist 2:1 3:1 4:6 5:40 6:79 7:123), 4,288,738 paths, 33 capped, 0 mismatches, speed-up S/I geo 2.19 (at the caps 1e2/1e3/1e4: 1.47/1.83/2.05) in 11,586 s
+k= 8: 186 of 250 pairs (508 drawn; dist 2:1 3:1 4:4 5:25 6:54 7:83 8:82), 6,421,808 paths, 54 capped, 0 mismatches, speed-up S/I geo 2.48 (at the caps 1e2/1e3/1e4: 1.64/2.02/2.29) in 14,460 s
+k=8: time budget used up after 186 of 250 pairs; the larger k are skipped

@@ -1,0 +1,12 @@
+BS web-BerkStan: n=685,230 m=7,600,595, loaded in 0.8 s; cpu 2
+k= 3: 250 of 250 pairs (229,318 drawn; dist 1:5 2:44 3:201), 3,001 paths, 0 capped, 0 mismatches, speed-up S/I geo 0.43 (at the caps 1e2/1e3/1e4: 0.44/0.43/0.43) in 1 s
+k= 4: 250 of 250 pairs (57,104 drawn; dist 1:1 2:12 3:45 4:192), 140,844 paths, 0 capped, 0 mismatches, speed-up S/I geo 0.53 (at the caps 1e2/1e3/1e4: 0.55/0.53/0.53) in 7 s
+k= 5: 250 of 250 pairs (23,595 drawn; dist 2:7 3:19 4:76 5:148), 339,852 paths, 3 capped, 0 mismatches, speed-up S/I geo 0.72 (at the caps 1e2/1e3/1e4: 0.77/0.74/0.73) in 26 s
+k= 6: 250 of 250 pairs (11,383 drawn; dist 2:4 3:9 4:33 5:67 6:137), 531,985 paths, 3 capped, 0 mismatches, speed-up S/I geo 0.94 (at the caps 1e2/1e3/1e4: 0.98/0.97/0.95) in 126 s
+k= 7: 250 of 250 pairs (6,190 drawn; dist 2:2 3:5 4:18 5:37 6:68 7:120), 1,724,460 paths, 12 capped, 0 mismatches, speed-up S/I geo 1.36 (at the caps 1e2/1e3/1e4: 1.29/1.36/1.35) in 513 s
+k= 8: 250 of 250 pairs (3,407 drawn; dist 2:2 3:3 4:11 5:21 6:38 7:68 8:107), 3,118,647 paths, 23 capped, 0 mismatches, speed-up S/I geo 1.94 (at the caps 1e2/1e3/1e4: 1.64/1.92/1.98) in 1,539 s
+k= 9: 250 of 250 pairs (2,331 drawn; dist 2:2 4:8 5:15 6:22 7:42 8:72 9:89), 4,753,467 paths, 39 capped, 0 mismatches, speed-up S/I geo 2.78 (at the caps 1e2/1e3/1e4: 1.96/2.56/2.84) in 3,093 s
+k=10: 250 of 250 pairs (1,596 drawn; dist 2:1 4:8 5:12 6:17 7:25 8:48 9:64 10:75), 6,679,125 paths, 55 capped, 0 mismatches, speed-up S/I geo 3.98 (at the caps 1e2/1e3/1e4: 2.41/3.38/3.95) in 6,409 s
+k=11: 250 of 250 pairs (1,284 drawn; dist 2:1 4:8 5:9 6:15 7:21 8:36 9:50 10:57 11:53), 10,597,611 paths, 89 capped, 0 mismatches, speed-up S/I geo 5.79 (at the caps 1e2/1e3/1e4: 3.20/4.70/5.83) in 13,895 s
+k=12: 137 of 250 pairs (1,048 drawn; dist 2:1 4:7 5:8 6:15 7:16 8:30 9:44 10:46 11:39 12:44), 7,438,204 paths, 66 capped, 0 mismatches, speed-up S/I geo 7.23 (at the caps 1e2/1e3/1e4: 3.21/5.26/7.12) in 14,907 s
+k=12: time budget used up after 137 of 250 pairs; the larger k are skipped

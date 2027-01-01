@@ -1,0 +1,14 @@
+R0 roadNet-CA: n=1,965,206 m=5,533,214, loaded in 1.7 s; cpu 4
+k= 3: 250 of 250 pairs (28,167,520 drawn; dist 1:44 2:79 3:127), 333 paths, 0 capped, 0 mismatches, speed-up S/I geo 0.57 (at the caps 1e2/1e3/1e4: 0.57/0.57/0.57) in 0 s
+k= 4: 250 of 250 pairs (16,076,294 drawn; dist 1:31 2:46 3:68 4:105), 443 paths, 0 capped, 0 mismatches, speed-up S/I geo 0.66 (at the caps 1e2/1e3/1e4: 0.66/0.66/0.66) in 0 s
+k= 5: 250 of 250 pairs (10,394,614 drawn; dist 1:21 2:32 3:50 4:75 5:72), 637 paths, 0 capped, 0 mismatches, speed-up S/I geo 0.80 (at the caps 1e2/1e3/1e4: 0.80/0.80/0.80) in 0 s
+k= 6: 250 of 250 pairs (7,466,804 drawn; dist 1:14 2:20 3:28 4:55 5:53 6:80), 885 paths, 0 capped, 0 mismatches, speed-up S/I geo 0.96 (at the caps 1e2/1e3/1e4: 0.96/0.96/0.96) in 0 s
+k= 7: 250 of 250 pairs (5,208,255 drawn; dist 1:9 2:12 3:16 4:41 5:38 6:59 7:75), 1,294 paths, 0 capped, 0 mismatches, speed-up S/I geo 1.20 (at the caps 1e2/1e3/1e4: 1.20/1.20/1.20) in 0 s
+k= 8: 250 of 250 pairs (3,775,663 drawn; dist 1:8 2:8 3:13 4:33 5:25 6:46 7:56 8:61), 1,861 paths, 0 capped, 0 mismatches, speed-up S/I geo 1.42 (at the caps 1e2/1e3/1e4: 1.42/1.42/1.42) in 0 s
+k= 9: 250 of 250 pairs (2,944,644 drawn; dist 1:7 2:7 3:8 4:25 5:23 6:36 7:42 8:47 9:55), 3,147 paths, 0 capped, 0 mismatches, speed-up S/I geo 1.76 (at the caps 1e2/1e3/1e4: 1.76/1.76/1.76) in 0 s
+k=10: 250 of 250 pairs (2,185,899 drawn; dist 1:5 2:6 3:7 4:17 5:16 6:27 7:29 8:40 9:46 10:57), 5,703 paths, 0 capped, 0 mismatches, speed-up S/I geo 2.16 (at the caps 1e2/1e3/1e4: 2.16/2.16/2.16) in 0 s
+k=11: 250 of 250 pairs (1,701,898 drawn; dist 1:5 2:4 3:6 4:15 5:13 6:20 7:26 8:34 9:37 10:37 11:53), 10,906 paths, 0 capped, 0 mismatches, speed-up S/I geo 2.52 (at the caps 1e2/1e3/1e4: 2.51/2.52/2.52) in 0 s
+k=12: 250 of 250 pairs (1,416,457 drawn; dist 1:4 2:4 3:5 4:14 5:9 6:17 7:22 8:28 9:34 10:29 11:46 12:38), 18,440 paths, 0 capped, 0 mismatches, speed-up S/I geo 3.03 (at the caps 1e2/1e3/1e4: 2.99/3.03/3.03) in 0 s
+k=13: 250 of 250 pairs (1,171,809 drawn; dist 1:4 2:4 3:4 4:11 5:6 6:15 7:18 8:23 9:27 10:24 11:38 12:28 13:48), 36,263 paths, 0 capped, 0 mismatches, speed-up S/I geo 3.37 (at the caps 1e2/1e3/1e4: 3.29/3.37/3.37) in 1 s
+k=14: 250 of 250 pairs (944,354 drawn; dist 1:4 2:3 3:3 4:8 5:5 6:11 7:13 8:13 9:22 10:20 11:32 12:24 13:39 14:53), 69,998 paths, 0 capped, 0 mismatches, speed-up S/I geo 3.71 (at the caps 1e2/1e3/1e4: 3.60/3.71/3.71) in 2 s
+k=15: 250 of 250 pairs (811,531 drawn; dist 1:4 2:2 3:3 4:7 5:4 6:9 7:11 8:12 9:21 10:16 11:27 12:20 13:36 14:43 15:35), 123,227 paths, 0 capped, 0 mismatches, speed-up S/I geo 4.26 (at the caps 1e2/1e3/1e4: 4.04/4.25/4.26) in 3 s

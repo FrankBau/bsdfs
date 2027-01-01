@@ -1,0 +1,7 @@
+Wes wikipedia_link_es: n=3,033,373 m=46,652,467, loaded in 10.5 s; cpu 6
+k= 3: 250 of 250 pairs (8,418 drawn; dist 2:6 3:244), 2,499 paths, 0 capped, 0 mismatches, speed-up S/I geo 0.49 (at the caps 1e2/1e3/1e4: 0.49/0.49/0.49) in 7 s
+k= 4: 250 of 250 pairs (1,490 drawn; dist 3:40 4:210), 39,974 paths, 0 capped, 0 mismatches, speed-up S/I geo 0.70 (at the caps 1e2/1e3/1e4: 0.74/0.70/0.70) in 124 s
+k= 5: 250 of 250 pairs (646 drawn; dist 3:16 4:81 5:153), 1,029,294 paths, 4 capped, 0 mismatches, speed-up S/I geo 0.63 (at the caps 1e2/1e3/1e4: 0.80/0.71/0.64) in 1,860 s
+k= 6: 250 of 250 pairs (467 drawn; dist 3:10 4:59 5:111 6:70), 6,441,834 paths, 52 capped, 0 mismatches, speed-up S/I geo 0.54 (at the caps 1e2/1e3/1e4: 0.89/0.81/0.64) in 11,010 s
+k= 7: 194 of 250 pairs (434 drawn; dist 3:9 4:54 5:106 6:67 7:14), 13,787,233 paths, 123 capped, 0 mismatches, speed-up S/I geo 0.41 (at the caps 1e2/1e3/1e4: 1.24/1.12/0.70) in 14,583 s
+k=7: time budget used up after 194 of 250 pairs; the larger k are skipped
