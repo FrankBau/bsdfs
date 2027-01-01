@@ -122,11 +122,12 @@ k=13: 250 of 250 pairs (653 drawn; dist 6:2 7:5 8:16 9:21 10:41 11:55 12:58 13:5
 k=14: 128 of 250 pairs (613 drawn; dist 6:2 7:5 8:15 9:21 10:38 11:53 12:53 13:47 14:16), 6,824,052 paths, 59 capped, 0 mismatches, speed-up S/I geo 27.55 (at the caps 1e2/1e3/1e4: 3.92/8.54/20.59) in 14,416 s
 k=14: time budget used up after 128 of 250 pairs; the larger k are skipped
 CA com-amazon: n=334,863 m=1,851,744, loaded in 0.3 s; cpu 10
-k= 3: 250 of 250 pairs (503,860 drawn; dist 1:6 2:52 3:192), 774 paths, 0 capped, 0 mismatches, speed-up S/I geo 0.48 (at the caps 1e2/1e3/1e4: 0.48/0.48/0.48) in 0 s
-k= 4: 250 of 250 pairs (135,360 drawn; dist 1:2 2:23 3:51 4:174), 3,027 paths, 0 capped, 0 mismatches, speed-up S/I geo 0.63 (at the caps 1e2/1e3/1e4: 0.63/0.63/0.63) in 0 s
-k= 5: 250 of 250 pairs (40,547 drawn; dist 1:1 2:8 3:13 4:53 5:175), 14,957 paths, 0 capped, 0 mismatches, speed-up S/I geo 0.77 (at the caps 1e2/1e3/1e4: 0.78/0.78/0.77) in 1 s
-k= 6: 250 of 250 pairs (13,163 drawn; dist 2:2 3:3 4:13 5:63 6:169), 20,485 paths, 0 capped, 0 mismatches, speed-up S/I geo 1.19 (at the caps 1e2/1e3/1e4: 1.17/1.19/1.19) in 4 s
-k= 7: 250 of 250 pairs (5,452 drawn; dist 3:1 4:3 5:18 6:76 7:152), 32,788 paths, 0 capped, 0 mismatches, speed-up S/I geo 1.36 (at the caps 1e2/1e3/1e4: 1.27/1.34/1.36) in 6 s
+k=3..7: repeated on 2027-01-01, see the end of summary.md
+k= 3: 250 of 250 pairs (503,860 drawn; dist 1:6 2:52 3:192), 774 paths, 0 capped, 0 mismatches, speed-up S/I geo 0.49 (at the caps 1e2/1e3/1e4: 0.49/0.49/0.49) in 0 s
+k= 4: 250 of 250 pairs (135,360 drawn; dist 1:2 2:23 3:51 4:174), 3,027 paths, 0 capped, 0 mismatches, speed-up S/I geo 0.62 (at the caps 1e2/1e3/1e4: 0.62/0.62/0.62) in 0 s
+k= 5: 250 of 250 pairs (40,547 drawn; dist 1:1 2:8 3:13 4:53 5:175), 14,957 paths, 0 capped, 0 mismatches, speed-up S/I geo 0.80 (at the caps 1e2/1e3/1e4: 0.80/0.80/0.80) in 0 s
+k= 6: 250 of 250 pairs (13,163 drawn; dist 2:2 3:3 4:13 5:63 6:169), 20,485 paths, 0 capped, 0 mismatches, speed-up S/I geo 1.05 (at the caps 1e2/1e3/1e4: 1.03/1.05/1.05) in 1 s
+k= 7: 250 of 250 pairs (5,452 drawn; dist 3:1 4:3 5:18 6:76 7:152), 32,788 paths, 0 capped, 0 mismatches, speed-up S/I geo 1.34 (at the caps 1e2/1e3/1e4: 1.26/1.33/1.34) in 4 s
 k= 8: 250 of 250 pairs (2,312 drawn; dist 4:1 5:8 6:37 7:69 8:135), 275,551 paths, 1 capped, 0 mismatches, speed-up S/I geo 1.77 (at the caps 1e2/1e3/1e4: 1.55/1.73/1.77) in 18 s
 k= 9: 250 of 250 pairs (1,226 drawn; dist 4:1 5:3 6:22 7:41 8:71 9:112), 675,040 paths, 2 capped, 0 mismatches, speed-up S/I geo 2.78 (at the caps 1e2/1e3/1e4: 1.99/2.49/2.76) in 91 s
 k=10: 250 of 250 pairs (746 drawn; dist 5:3 6:12 7:27 8:45 9:66 10:97), 1,951,508 paths, 10 capped, 0 mismatches, speed-up S/I geo 4.53 (at the caps 1e2/1e3/1e4: 2.42/3.54/4.34) in 359 s
@@ -241,3 +242,11 @@ k=15: 250 of 250 pairs (251 drawn; dist 2:1 3:8 4:64 5:100 6:61 7:13 8:3), 25,00
 ```
 
 Finished 2027-01-01 17:05:26, after 46:33:59.
+
+## CA, k = 3 to 7: repeated
+
+For CA and k = 3 to 7, the lines above and the rows of CA.csv come from a repetition on 2027-01-01 (18:31:26 to 18:31:40) with the same code, the
+same pairs and the same core, again beside seven other networks. In the first run, CA was disturbed in its first seconds, for an unknown reason: at
+k = 6, the 10% and 90% quantiles of the speed-up were 0.40 and 5.52, against 0.70 and 1.73 now. The geometric means of the speed-up for k = 3 to 7
+were 0.48, 0.63, 0.77, 1.19 and 1.36. Paths and capped runs are the same. No other network was disturbed like this.
+The rows of the first run are in the git history of CA.csv.

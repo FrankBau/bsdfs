@@ -2,7 +2,7 @@
 
 The code, checks and experimental results of the paper
 
-> Frank Bauernöppel and Jörg-Rüdiger Sack: *Bounded-Scope Depth-First Search (BS-DFS) — Enumerating Length-Bounded Simple s-t Paths in Directed Graphs using Edge-Consistent Barriers.*
+> Frank Bauernöppel and Jörg-Rüdiger Sack: *Bounded-Scope Depth-First Search (BS-DFS) — Enumerating Length-Bounded Simple s-t Paths in Directed Graphs Using Edge-Consistent Barriers.*
 > Revised version, submitted to the Journal of Graph Algorithms and Applications (JGAA), 2026.
 
 `bsdfs(G, s, t, k)` enumerates all simple paths from `s` to `t` with at most `k` edges in a directed graph `G`, with delay O(k(n+m)) between
@@ -92,13 +92,8 @@ Each file runs as a script; an assertion stops it if a claim fails.
 
    Each draws the figure of one run into that run's folder; a model missing from a run of `synth.py` leaves its panel empty.
 
-The run of `synth.py` in `results/` was made with the present code. The run of `networks.py` was made with an earlier version, which had
-options for other experiments (its `summary.md` names the command), and whose BS-DFS returned from the initial call right after its loop,
-without the barrier write and the cascade at s: work after the last path, which a capped run never reaches. The present `networks.py` runs
-the same experiment without options, and was checked to draw the same pairs and to find the same numbers of paths.
-
-`flashlight.py` was called `simple_search.py` when these runs were made: in the run of `synth.py`, FLASHLIGHT's records carry that name in
-the column `algo`, which `plot_synth.py` reads as well.
+Both runs in `results/` were made with the present code. When the run of `synth.py` was made, `flashlight.py` was still called
+`simple_search.py`: FLASHLIGHT's records there carry that name in the column `algo`, which `plot_synth.py` reads as well.
 
 ## Earlier versions
 
