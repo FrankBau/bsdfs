@@ -48,6 +48,7 @@ The paper's runs used Python 3.14.5 on Windows 11 (Intel Core i7-14700K), Networ
 | `plot_networks.py`, `plot_synth.py` | the paper's two figures of the experiments |
 | `results/` | the runs of the paper: their records, a `summary.md` and the figure drawn from them each |
 | `missing/` | the paths that BC-DFS and JOIN miss, counted with their public C++ code (a submodule) on random digraphs; graph X of the paper and the diamond digraphs given to that code; see `missing/README.md` |
+| `cpp/` | BS-DFS and FLASHLIGHT in C++, timed on a sample of the instances of both experiments: the speed-up stays in the same range as in Python; see `cpp/README.md` |
 | `docs/` | the project page, https://frankbau.github.io/bsdfs/ |
 
 ## Checking the claims
